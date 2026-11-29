@@ -505,6 +505,25 @@ window.__ModuleLoader__.load({
       } catch { /* notifications unavailable */ }
     }
 
+    /**
+     * A boolean that switches on at once and off only after `holdMs` without
+     * activity — so a short gap inside one turn does not look like the end.
+     */
+    function useStableFlag(flag, holdMs) {
+      const [stable, setStable] = useState(flag)
+      const timer = useRef(null)
+      useEffect(() => {
+        window.clearTimeout(timer.current)
+        if (flag) {
+          setStable(true)
+          return () => window.clearTimeout(timer.current)
+        }
+        timer.current = window.setTimeout(() => setStable(false), holdMs)
+        return () => window.clearTimeout(timer.current)
+      }, [flag, holdMs])
+      return stable
+    }
+
     function Orca({ size, swimming, tone, className }) {
       // Two states only: the head above the surface at rest, the orca out of
       // the water for as long as the reply is being written.
@@ -864,7 +883,7 @@ window.__ModuleLoader__.load({
       const justDragged = useRef(false)
 
       const useChat = props && typeof props.useChat === 'function' ? props.useChat : null
-      const swimming = useChat
+      const busy = useChat
         ? useChat(snapshot => {
             const legacy = snapshot && snapshot.legacy
             if (!legacy) return false
@@ -872,6 +891,9 @@ window.__ModuleLoader__.load({
             return Array.isArray(legacy.runningCalls) && legacy.runningCalls.length > 0
           })
         : false
+      // A turn with tool calls drops out of "busy" for a moment between two
+      // model calls; without this hold the portrait would flip back and forth.
+      const swimming = useStableFlag(busy, 1_200)
 
       // Restore persisted chat starts, recorded costs and balance history.
       const [restored, setRestored] = useState(false)

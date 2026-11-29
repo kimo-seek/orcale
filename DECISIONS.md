@@ -18,7 +18,7 @@ Court refusé/pris pour ne pas revenir sur des choix déjà tranchés. À relire
 - **État par chat** : `chats[sessionId]` pour le solde de départ, `costs[sessionId][heureRequête]` pour les prix mémorisés. Une seule session ne suffisait pas : au retour sur un chat, tout tombait à « — ».
 - **Persistance** : `~/.dsh/orcale/state.json` via `/orcale/store`, parce que l'interface change de port à chaque lancement (le `localStorage` repart à zéro).
 - **Placement des panneaux** : au-dessus de la pastille si la place existe, sinon en dessous ; le grand panneau est centré et borné à la fenêtre.
-- **Animation** : deux états pilotés par la session — tête au repos, orque hors de l'eau pendant la réponse — avec ondulation du portrait et pulsation du liseré pendant le travail. Fondu de 0,5 s entre les états, `prefers-reduced-motion` respecté.
+- **Animation** : deux états pilotés par la session — tête au repos, orque hors de l'eau pendant la réponse — avec ondulation du portrait et pulsation du liseré pendant le travail. Fondu de 0,5 s entre les états, `prefers-reduced-motion` respecté. Un anti-rebond de 1,2 s empêche les trous d'un tour avec outils de faire clignoter le portrait.
 
 ## Écarté par l'utilisateur (ne pas reproposer tel quel)
 

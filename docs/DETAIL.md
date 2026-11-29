@@ -33,7 +33,8 @@ Le port de l'interface change à chaque lancement, donc le `localStorage` repart
 ## Autres comportements
 
 - **Animations** : l'orque ondule et son liseré pulse pendant une réponse. Désactivé par `prefers-reduced-motion`.
-- **Deux portraits, pilotés par l'activité** : au repos seule la tête dépasse (`face-head.png`) ; tant qu'une réponse s'écrit, l'orque est hors de l'eau (`face-work.png`). Les deux images sont empilées dans le même cercle, une seule est opaque à la fois, croisement en fondu de 0,5 s — donc aucun flash. L'état vient de la session elle-même (`partial` ou `runningCalls` non vides), pas d'une minuterie. `prefers-reduced-motion` supprime le fondu et l'ondulation.
+- **Deux portraits, pilotés par l'activité** : au repos seule la tête dépasse (`face-head.png`) ; tant qu'une réponse s'écrit, l'orque est hors de l'eau (`face-work.png`). Les deux images sont empilées dans le même cercle, une seule est opaque à la fois, croisement en fondu de 0,5 s — donc aucun flash. `prefers-reduced-motion` supprime le fondu et l'ondulation.
+- **Anti-rebond** : l'état « en cours » s'allume immédiatement mais ne s'éteint qu'après 1,2 s sans activité. Un tour avec outils quitte et reprend l'état actif plusieurs fois ; sans ce délai le portrait clignotait. Mesuré dans le banc d'essai : sept bascules de 400 ms ne produisent plus qu'un seul changement visuel.
 - **Erreurs explicites** : clé absente, 401, 402, 429, réseau, réponse vide — chacune avec « Réessayer ».
 - **Dernier solde connu** : affiché estampillé « il y a N min » si l'API ne répond plus.
 - **Seuil d'alerte** réglable, notifications système au changement de niveau (max une toutes les 6 h).

@@ -71,7 +71,41 @@
         }),
       }
     }
-    const fakeUseChat = selector => selector(snapshot)
+    // A tiny subscriber so the harness can flip the session state while the
+    // component is mounted — that is what a real turn with tool calls does.
+    const chatListeners = new Set()
+    let chatSnapshot = snapshot
+    const publishChat = next => {
+      chatSnapshot = next
+      for (const notify of chatListeners) notify()
+    }
+    const fakeUseChat = selector => {
+      const [, force] = React.useState(0)
+      React.useEffect(() => {
+        const notify = () => force(n => n + 1)
+        chatListeners.add(notify)
+        return () => chatListeners.delete(notify)
+      }, [])
+      return selector(chatSnapshot)
+    }
+    const setBusy = busy => publishChat({
+      legacy: { ...chatSnapshot.legacy, partial: busy ? { text: 'streaming' } : null },
+    })
+    // ?flicker=1 imitates the gap between two model calls inside one turn:
+    // seven flips of 400 ms, ending idle, so the debounce must collapse them
+    // into a single switch to "resting".
+    if (location.search.includes('flicker')) {
+      setTimeout(() => {
+        let on = true
+        let left = 7
+        log('flicker: 7 flips de 400ms')
+        const id = setInterval(() => {
+          on = !on
+          setBusy(on)
+          if (--left === 0) clearInterval(id)
+        }, 400)
+      }, 1200)
+    }
     const fakeUseProjection = () => undefined
     window.__ModuleLoader__ = {
       load({ factory }) {
@@ -96,6 +130,19 @@
   </script>
   <script src="../client.js"></script>
   <script>
+    // Log every switch of the working portrait, so a flicker is measurable.
+    let wasSwimming = null
+    new MutationObserver(mutations => {
+      for (const mutation of mutations) {
+        const el = mutation.target
+        if (!el.classList || !el.classList.contains('ob-av')) continue
+        const now = el.classList.contains('ob-swimming')
+        if (now === wasSwimming) continue
+        log(`swimming=${now} a ${Math.round(performance.now())}ms`)
+        wasSwimming = now
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true })
+
     const rectOf = sel => {
       const el = document.querySelector(sel)
       if (!el) return sel + '=missing'
