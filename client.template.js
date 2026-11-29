@@ -825,6 +825,18 @@ window.__ModuleLoader__.load({
         ? ''
         : (Math.abs(burn) < 0.005 ? '0.00' : `${burn > 0 ? '+' : ''}${burn.toFixed(2)}`) + ' $/h'
 
+      // The list runs oldest first, so opening the detail view should land on
+      // the newest request: scroll the box to its end once, when it first has
+      // rows (scrolling again later would fight someone reading the history).
+      const listRef = useRef(null)
+      const reachedEnd = useRef(false)
+      useEffect(() => {
+        const node = listRef.current
+        if (!node || reachedEnd.current) return
+        node.scrollTop = node.scrollHeight
+        reachedEnd.current = true
+      }, [spending.requests.length])
+
       const requests = spending.requests
 
       return h('div', {
@@ -911,8 +923,8 @@ window.__ModuleLoader__.load({
             h('span', { className: 'ob-usage-hint' }, t.estimate)),
           requests.length === 0
             ? h('div', { className: 'ob-note' }, t.noRequests)
-            : h('ul', { className: 'ob-usage-list ob-usage-scroll' },
-                requests.slice().reverse().map(request => h(RequestRow, {
+            : h('ul', { className: 'ob-usage-list ob-usage-scroll', ref: listRef },
+                requests.map(request => h(RequestRow, {
                   key: request.index,
                   request,
                   hidden,

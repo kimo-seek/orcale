@@ -64,6 +64,15 @@
         runningCalls: [],
       },
     }
+    // ?many=1 multiplies the requests so the list has to scroll
+    if (location.search.includes('many')) {
+      const base = snapshot.legacy.nodes
+      const older = []
+      for (let k = 3; k >= 1; k -= 1) {
+        for (const node of base) older.push({ ...node, time: node.time - k * 1800 * S, turn: node.turn + (3 - k) * 4 })
+      }
+      snapshot.legacy.nodes = [...older, ...base]
+    }
     window.fetch = async (url, options) => {
       if (String(url).includes('/store')) {
         log('store ' + ((options && options.method) || 'GET'))
@@ -187,6 +196,10 @@
           log('stats ' + JSON.stringify(stats))
           const dots = () => document.querySelectorAll('.ob-spark-svg circle').length
           log(`dots 7d=${dots()}`)
+          const order = [...document.querySelectorAll('.ob-req-name')].map(n => n.textContent.trim())
+          log('order ' + JSON.stringify(order))
+          const box = document.querySelector('.ob-usage-scroll')
+          if (box) log(`scroll ${Math.round(box.scrollTop)}/${Math.round(box.scrollHeight)} h=${Math.round(box.clientHeight)}`)
           const svg = document.querySelector('.ob-spark-svg')
           if (svg) {
             const r = svg.getBoundingClientRect()
