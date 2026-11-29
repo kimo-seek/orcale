@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+  body { margin:0; padding:24px; background:#0b1220; font:13px/1.45 "Segoe UI",system-ui,sans-serif; color:#8b98ad; }
+  #dock { position:fixed; left:24px; right:24px; bottom:24px; display:flex; align-items:center; gap:12px; background:#101826; border-radius:10px; padding:8px 12px; }
+  #status { margin-top:12px; font-size:11px; color:#5d6a80; white-space:pre-wrap; }
+</style></head>
+<body>
+  <div id="dock"><span>1 tours, …</span><span>Jeton 13.2M …</span><div id="root"></div><span>17%</span></div>
+  <div id="status">boot…</div>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script>
+    const log = m => {
+      if (location.search.includes('shot')) return  // clean captures for the README
+      document.getElementById('status').textContent += '\n' + m
+    }
+    if (location.search.includes('shot')) {
+      document.getElementById('status').style.display = 'none'
+      document.getElementById('dock').style.right = 'auto'
+    }
+    const now = Date.now()
+    const S = 1000
+
+    // readings bracketing each request window, as the real widget would collect them
+    const readings = [
+      { t: now - 605 * S, v: 12.60 },
+      { t: now - 585 * S, v: 12.59 },
+      { t: now - 305 * S, v: 12.58 },
+      { t: now - 275 * S, v: 12.40 },
+      { t: now - 65 * S, v: 12.39 },
+      { t: now - 45 * S, v: 12.34 },
+    ]
+    const key = ms => String(Math.round(ms))
+    // empty history on purpose: the prices must come back from the remembered map
+    localStorage.setItem('orcale-history', JSON.stringify(location.search.includes('nohist') ? [] : readings))
+    localStorage.setItem('orcale-pref', JSON.stringify({
+      mode: 'dock',
+      threshold: 2,
+      chats: { 'session-1': { total: 12.60, at: now - 610 * S } },
+      costs: { 'session-1': { [key(now - 600 * S)]: 0.01, [key(now - 300 * S)]: 0.18, [key(now - 60 * S)]: 0.05 } },
+    }))
+
+    // Invented content on purpose: the harness must never carry a real
+    // conversation, a real balance or a real account figure into a screenshot.
+    const snapshot = {
+      legacy: {
+        nodes: [
+          { kind: 'user', turn: 1, seq: 1, time: now - 600 * S, content: [{ type: 'text', text: 'Summarise these release notes for me' }] },
+          { kind: 'assistant', turn: 1, step: 1, seq: 2, time: now - 590 * S, usage: { inputTokens: 9000, cacheReadTokens: 120000, outputTokens: 1500 }, requestConfig: { model: 'deepseek-flash' } },
+          { kind: 'user', turn: 2, seq: 3, time: now - 300 * S, content: [{ type: 'text', text: 'Turn this table into a JSON list' }] },
+          { kind: 'assistant', turn: 2, step: 1, seq: 4, time: now - 290 * S, usage: { inputTokens: 21000, cacheReadTokens: 380000, outputTokens: 4200 }, requestConfig: { model: 'deepseek-flash' } },
+          { kind: 'assistant', turn: 2, step: 2, seq: 5, time: now - 280 * S, usage: { inputTokens: 4000, cacheReadTokens: 240000, outputTokens: 800 }, requestConfig: { model: 'deepseek-flash' } },
+          { kind: 'user', turn: 3, seq: 6, time: now - 60 * S, content: [{ type: 'text', text: 'Explain the difference between two date formats' }] },
+          { kind: 'assistant', turn: 3, step: 1, seq: 7, time: now - 50 * S, usage: { inputTokens: 12000, cacheReadTokens: 480000, outputTokens: 3000 }, requestConfig: { model: 'deepseek-flash' } },
+        ],
+        partial: location.search.includes('idle') ? null : { text: 'streaming' },
+        runningCalls: [],
+      },
+    }
+    window.fetch = async (url, options) => {
+      if (String(url).includes('/store')) {
+        log('store ' + ((options && options.method) || 'GET'))
+        return { ok: true, json: async () => ({}) }
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          ok: true, available: true, currency: 'USD', total: 12.34, granted: 0, toppedUp: 12.34, at: Date.now(),
+          pricing: { default: { input: 0.28, cacheRead: 0.028, cacheWrite: 0.28, output: 0.42 } },
+        }),
+      }
+    }
+    const fakeUseChat = selector => selector(snapshot)
+    const fakeUseProjection = () => undefined
+    window.__ModuleLoader__ = {
+      load({ factory }) {
+        try {
+          const mod = factory(name => (name === 'react' ? React : name === 'react-dom' ? ReactDOM : undefined))
+          const ctx = {
+            effect: fn => { fn(); return () => {} },
+            slots: {
+              inject: (name, fn) => { log('inject ' + name); fn() },
+              register: (options, Component) => { log('register ' + options.id); window.__Orca = Component; return () => {} },
+            },
+          }
+          mod.apply(ctx)
+          ReactDOM.createRoot(document.getElementById('root')).render(
+            React.createElement(window.__Orca, { useChat: fakeUseChat, useProjection: fakeUseProjection, sessionId: 'session-1' }))
+          log('mounted')
+        } catch (error) {
+          log('ERROR ' + (error && error.message))
+        }
+      },
+    }
+  </script>
+  <script src="../client.js"></script>
+  <script>
+    const rectOf = sel => {
+      const el = document.querySelector(sel)
+      if (!el) return sel + '=missing'
+      const r = el.getBoundingClientRect()
+      return `${sel} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`
+    }
+    setTimeout(() => {
+      const pill = document.querySelector('.ob-pill')
+      log('pill=' + (pill ? 'yes' : 'no'))
+      if (pill) pill.click()
+      setTimeout(() => {
+        log('small: ' + rectOf('.ob-panel-small'))
+        const open = document.querySelector('.ob-open')
+        if (open && !location.search.includes('small')) open.click()
+        setTimeout(() => {
+          log('large: ' + rectOf('.ob-panel-large'))
+          const costs = [...document.querySelectorAll('.ob-req-cost')].map(n => n.textContent)
+          log('costs ' + JSON.stringify(costs))
+          const stats = [...document.querySelectorAll('.ob-stat b')].map(n => n.textContent)
+          log('stats ' + JSON.stringify(stats))
+          const svg = document.querySelector('.ob-spark-svg')
+          if (svg) {
+            const r = svg.getBoundingClientRect()
+            svg.dispatchEvent(new MouseEvent('mousemove', { clientX: r.left + r.width * 0.55, clientY: r.top + r.height / 2, bubbles: true }))
+            setTimeout(() => log('tip=' + ((document.querySelector('.ob-spark-tip') || {}).textContent || '')), 150)
+          }
+        }, 500)
+      }, 400)
+    }, 900)
+  </script>
+</body></html>

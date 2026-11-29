@@ -1,0 +1,44 @@
+# Orcale — solde DeepSeek, coût des requêtes
+
+Un orque veilleur dans la barre de statistiques sous la barre de saisie. Il lit le solde du compte DeepSeek, s'agite quand la session consomme des tokens, et ouvre deux vues : un résumé compact et une fenêtre de détail.
+
+## Les deux vues
+
+- **Résumé** (clic sur la pastille) : solde, consommation de **ce chat**, coût de la **dernière requête**, bouton « Voir le détail › ».
+- **Détail** : stats du chat, courbe, seuil d'alerte et liste complète des requêtes. La vue déclenche une lecture fraîche du solde à l'ouverture.
+
+Le panneau se place au-dessus de la pastille quand il y a la place, sinon en dessous, et reste dans la fenêtre.
+
+## Vocabulaire
+
+- **Requête** : un message envoyé et la réponse complète qui suit. Une requête peut contenir plusieurs appels au modèle (outils), tous comptés dedans.
+- **Ce chat** : total de la conversation courante depuis son premier message.
+
+## Coût réel, pas estimé
+
+Le solde est noté au début de **chaque** chat (une entrée par session), et tout part de là :
+
+- **Ce chat** : solde du début moins solde actuel — de l'argent effectivement débité.
+- **Coût par requête** : chaque baisse du solde entre deux lectures appartient aux requêtes qui tournaient pendant cet intervalle, répartie au prorata de leur durée. Une requête garde aussi une fenêtre de grâce de 3 minutes après sa dernière réponse, parce que DeepSeek ne débite qu'une fois la réponse terminée ; quand aucune requête ne tournait, la baisse revient à celle qui vient de finir. Lectures toutes les 2 minutes, toutes les 45 secondes pendant qu'une réponse se génère, et deux lectures de plus (8 s et 45 s) juste après la fin d'une réponse pour la solder tout de suite.
+- **Mémoire** : le coût mesuré de chaque requête est figé dans une table par chat. Revenir sur un chat réaffiche donc ses prix même si la courbe du solde ne couvre plus la période ; c'est ce qui manquait avant, les lignes tombaient à « — ».
+
+Un « — » ne veut plus dire « perdu » : c'est une requête dont la baisse n'a pas encore été relevée (le survol l'explique). Elle se remplit à la lecture suivante.
+
+Limites : le solde est renvoyé au centime, les lectures n'existent que quand DSH tourne, et une lecture peut couvrir deux requêtes rapprochées. L'écart entre la somme des lignes et « Ce chat » correspond aux dépenses non attribuables.
+
+## Persistance
+
+Le port de l'interface change à chaque lancement, donc le `localStorage` repart à zéro. L'état utile (débuts de chat par session, coûts mémorisés, historique du solde) est écrit côté Host dans `~/.dsh/orcale/state.json` via `GET`/`POST /orcale/store`, puis repris au chargement.
+
+## Autres comportements
+
+- **Animations** : l'orque ondule et son liseré pulse pendant une réponse. Désactivé par `prefers-reduced-motion`.
+- **Deux portraits, pilotés par l'activité** : au repos seule la tête dépasse (`face-head.png`) ; tant qu'une réponse s'écrit, l'orque est hors de l'eau (`face-work.png`). Les deux images sont empilées dans le même cercle, une seule est opaque à la fois, croisement en fondu de 0,5 s — donc aucun flash. L'état vient de la session elle-même (`partial` ou `runningCalls` non vides), pas d'une minuterie. `prefers-reduced-motion` supprime le fondu et l'ondulation.
+- **Erreurs explicites** : clé absente, 401, 402, 429, réseau, réponse vide — chacune avec « Réessayer ».
+- **Dernier solde connu** : affiché estampillé « il y a N min » si l'API ne répond plus.
+- **Seuil d'alerte** réglable, notifications système au changement de niveau (max une toutes les 6 h).
+- **Deux modes** : `Barre` (dans le composeur) ou `Flottant` (pastille déplaçable, position mémorisée).
+
+## Artwork
+
+Deux dessins fournis par l'utilisateur (`art/orca-active.png` orque hors de l'eau, `art/orca-head.png` portrait de tête). `art/assets.py` les recadre en `face-head.png` et `face-work.png` (160 px), embarqués en base64 dans le bundle client. L'icône du plugin est générée depuis la tête, la plus lisible en 32 px.

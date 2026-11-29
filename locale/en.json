@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Orcale",
+    "description": "A watchful orca: DeepSeek balance, per-request cost and chat history in the composer dock.",
+    "detail": "docs/DETAIL.md"
+  }
+}

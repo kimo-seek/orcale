@@ -1,0 +1,45 @@
+{
+  "name": "orcale",
+  "version": "1.0.1",
+  "private": true,
+  "description": "A small orca in the DSH composer dock: live DeepSeek balance, the real cost of each request, and the 7-day balance curve.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "python build.py",
+    "check": "node art/check-attribution.cjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "balance",
+    "usage",
+    "cost"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "DECISIONS.md",
+    "README.md",
+    "LICENSE",
+    "icon.png"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

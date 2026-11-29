@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Orcale",
+    "description": "Orque veilleur : solde DeepSeek, cout de chaque requete et historique du chat, dans la barre de saisie.",
+    "detail": "docs/DETAIL.md"
+  }
+}

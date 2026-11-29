@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# tooling
+__pycache__/
+*.pyc
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local overrides
+.env
+.env.local
