@@ -26,6 +26,10 @@ Un « — » ne veut plus dire « perdu » : c'est une requête dont la baisse n
 
 Limites : le solde est renvoyé au centime, les lectures n'existent que quand DSH tourne, et une lecture peut couvrir deux requêtes rapprochées. L'écart entre la somme des lignes et « Ce chat » correspond aux dépenses non attribuables.
 
+## Graphique de consommation
+
+Trois fenêtres, réglables par les pastilles sous le titre : **7 j**, **24 h**, **1 h**. Le choix est mémorisé dans les préférences (`range`). La courbe, la dépense de la fenêtre et le rythme `$/h` sont calculés sur les seuls relevés de la fenêtre ; sur 7 j la dépense affichée reste celle d'aujourd'hui, sur 24 h et 1 h c'est la baisse sur la fenêtre. En dessous de deux relevés, un texte remplace la courbe. Le rythme n'apparaît qu'à partir de 5 minutes de relevés sur la fenêtre d'une heure, et de 30 minutes sur 24 h et 7 j.
+
 ## Persistance
 
 Le port de l'interface change à chaque lancement, donc le `localStorage` repart à zéro. L'état utile (débuts de chat par session, coûts mémorisés, historique du solde) est écrit côté Host dans `~/.dsh/orcale/state.json` via `GET`/`POST /orcale/store`, puis repris au chargement.

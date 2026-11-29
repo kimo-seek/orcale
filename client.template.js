@@ -22,6 +22,12 @@ window.__ModuleLoader__.load({
     const REFRESH_MS = 120_000
     const SMALL_WIDTH = 300
     const LARGE_WIDTH = 560
+    /** Windows offered for the consumption curve, widest first. */
+    const CURVE_RANGES = [
+      { id: '7d', ms: 7 * 24 * 3_600_000, label: 'range7d', foot: 'today' },
+      { id: '1d', ms: 24 * 3_600_000, label: 'range1d', foot: 'lastDay' },
+      { id: '1h', ms: 3_600_000, label: 'range1h', foot: 'lastHour' },
+    ]
     const PREF_KEY = 'orcale-pref'
     const HISTORY_KEY = 'orcale-history'
     const HISTORY_DAYS = 7
@@ -46,8 +52,15 @@ window.__ModuleLoader__.load({
         close: 'Fermer',
         requests: 'Requêtes',
         average: 'Moyenne',
-        curve: '7 jours',
+        curve: 'Consommation',
         today: "Aujourd'hui",
+        range7d: '7 j',
+        range1d: '24 h',
+        range1h: '1 h',
+        lastDay: '24 dernières heures',
+        lastHour: 'Dernière heure',
+        curveRange: 'Plage du graphique',
+        noRange: 'Pas encore assez de relevés sur cette plage.',
         threshold: 'Alerter sous',
         request: 'Requête',
         noRequests: 'Aucune requête mesurée pour ce chat.',
@@ -90,8 +103,15 @@ window.__ModuleLoader__.load({
         close: 'Close',
         requests: 'Requests',
         average: 'Average',
-        curve: '7 days',
+        curve: 'Spending',
         today: 'Today',
+        range7d: '7 d',
+        range1d: '24 h',
+        range1h: '1 h',
+        lastDay: 'Last 24 hours',
+        lastHour: 'Last hour',
+        curveRange: 'Chart range',
+        noRange: 'Not enough readings for this range yet.',
         threshold: 'Warn under',
         request: 'Request',
         noRequests: 'No measured request in this chat yet.',
@@ -207,13 +227,14 @@ window.__ModuleLoader__.load({
           notifiedLevel: typeof raw.notifiedLevel === 'string' ? raw.notifiedLevel : 'ok',
           notifiedAt: typeof raw.notifiedAt === 'number' ? raw.notifiedAt : 0,
           lastKnown: raw.lastKnown && typeof raw.lastKnown.total === 'number' ? raw.lastKnown : null,
+          range: CURVE_RANGES.some(r => r.id === raw.range) ? raw.range : '7d',
           chats,
           costs: cleanCosts(raw.costs),
         }
       } catch {
         return {
           mode: 'dock', hidden: false, threshold: 2, pos: null, notifiedLevel: 'ok',
-          notifiedAt: 0, lastKnown: null, chats: {}, costs: {},
+          notifiedAt: 0, lastKnown: null, range: '7d', chats: {}, costs: {},
         }
       }
     }
@@ -766,26 +787,43 @@ window.__ModuleLoader__.load({
     function LargePanel({ ctx }) {
       const {
         data, lastKnown, hidden, level, swimming, spending, history, threshold,
-        permission, mode, onToggleHidden, onClose, onThreshold, onNotify, onMode, onRefresh, loading,
+        permission, mode, range, onRange, onToggleHidden, onClose, onThreshold, onNotify, onMode, onRefresh, loading,
       } = ctx
       const ready = data && data.ok === true
       const errorCode = data && data.ok !== true ? (data.error || 'unknown') : null
-      const burn = useMemo(() => {
-        if (history.length < 2) return null
-        const first = history[0]
-        const last = history[history.length - 1]
-        const hours = (last.t - first.t) / 3_600_000
-        if (hours < 0.5) return null
-        return (last.v - first.v) / hours
-      }, [history])
+      const active = CURVE_RANGES.find(entry => entry.id === range) || CURVE_RANGES[0]
 
-      const todaySpend = useMemo(() => {
-        const midnight = new Date()
-        midnight.setHours(0, 0, 0, 0)
-        const todays = history.filter(p => p.t >= midnight.getTime())
-        if (todays.length < 2) return null
-        return Math.max(0, todays[0].v - todays[todays.length - 1].v)
-      }, [history])
+      // Only the readings inside the selected window are drawn and summed.
+      const points = useMemo(() => {
+        const from = Date.now() - active.ms
+        return history.filter(point => point.t >= from)
+      }, [history, active.ms])
+
+      const burn = useMemo(() => {
+        if (points.length < 2) return null
+        const first = points[0]
+        const last = points[points.length - 1]
+        const hours = (last.t - first.t) / 3_600_000
+        // an hour-long window needs a shorter span before a rate means anything
+        if (hours < (active.ms <= 3_600_000 ? 0.08 : 0.5)) return null
+        return (last.v - first.v) / hours
+      }, [points, active.ms])
+
+      const rangeSpend = useMemo(() => {
+        if (active.id === '7d') {
+          const midnight = new Date()
+          midnight.setHours(0, 0, 0, 0)
+          const todays = points.filter(p => p.t >= midnight.getTime())
+          if (todays.length < 2) return null
+          return Math.max(0, todays[0].v - todays[todays.length - 1].v)
+        }
+        if (points.length < 2) return null
+        return Math.max(0, points[0].v - points[points.length - 1].v)
+      }, [points, active.id])
+
+      const rate = burn === null || !Number.isFinite(burn)
+        ? ''
+        : (Math.abs(burn) < 0.005 ? '0.00' : `${burn > 0 ? '+' : ''}${burn.toFixed(2)}`) + ' $/h'
 
       const requests = spending.requests
 
@@ -835,11 +873,21 @@ window.__ModuleLoader__.load({
         h('div', { className: 'ob-curve' },
           h('div', { className: 'ob-curve-head' },
             h('span', null, t.curve),
-            h('span', { className: 'ob-curve-rate' }, burn === null ? '' : `${burn > 0 ? '+' : ''}${burn.toFixed(2)} $/h`)),
-          h(Sparkline, { history, tall: true, width: 524 }),
-          todaySpend === null
+            h('span', { className: 'ob-curve-rate' }, rate)),
+          h('div', { className: 'ob-range', role: 'group', 'aria-label': t.curveRange },
+            CURVE_RANGES.map(entry => h('button', {
+              key: entry.id,
+              type: 'button',
+              className: 'ob-range-btn' + (entry.id === active.id ? ' ob-range-on' : ''),
+              'aria-pressed': entry.id === active.id,
+              onClick: () => onRange(entry.id),
+            }, t[entry.label]))),
+          points.length < 2
+            ? h('div', { className: 'ob-note' }, t.noRange)
+            : h(Sparkline, { history: points, tall: true, width: 524 }),
+          rangeSpend === null
             ? null
-            : h('div', { className: 'ob-curve-foot' }, `${t.today} · ${formatCost(todaySpend)}`)),
+            : h('div', { className: 'ob-curve-foot' }, `${t[active.foot]} · ${formatCost(rangeSpend)}`)),
 
         h('div', { className: 'ob-threshold' },
           h('label', { htmlFor: 'ob-threshold-input' }, t.threshold),
@@ -1203,8 +1251,12 @@ window.__ModuleLoader__.load({
 
       const ctx = {
         data, lastKnown, loading, hidden, level, swimming, spending, history, threshold: pref.threshold,
-        permission, mode: pref.mode, pos,
+        permission, mode: pref.mode, pos, range: pref.range,
         onToggleHidden: () => store.set({ hidden: !hidden }),
+        onRange: next => {
+          if (!CURVE_RANGES.some(entry => entry.id === next)) return
+          store.set({ range: next })
+        },
         onThreshold: next => {
           if (!Number.isFinite(next) || next < 0) return
           store.set({ threshold: next, notifiedLevel: 'ok' })
@@ -1422,6 +1474,25 @@ window.__ModuleLoader__.load({
 
       .ob-curve { margin-top: 10px; }
       .ob-curve-head { display: flex; justify-content: space-between; color: var(--dsw-alias-label-tertiary, #8b98ad); font-size: 11px; }
+      .ob-range { display: flex; gap: 3px; margin: 6px 0 2px; }
+      .ob-range-btn {
+        flex: none;
+        padding: 2px 9px;
+        border-radius: 999px;
+        border: 0.5px solid var(--dsw-alias-border-l2, rgba(255,255,255,.10));
+        background: transparent;
+        color: var(--dsw-alias-label-tertiary, #8b98ad);
+        font-size: 11px;
+        line-height: 16px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .ob-range-btn:hover { color: var(--dsw-alias-label-secondary, #b8c3d6); }
+      .ob-range-on {
+        background: rgba(122,150,255,.16);
+        border-color: rgba(122,150,255,.45);
+        color: var(--dsw-alias-label-primary, #e8edf7);
+      }
       .ob-curve-rate { color: var(--dsw-alias-label-secondary, #b8c3d6); }
       .ob-spark { position: relative; margin-top: 4px; }
       .ob-spark-svg { display: block; width: 100%; }

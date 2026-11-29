@@ -27,6 +27,7 @@ Court refusé/pris pour ne pas revenir sur des choix déjà tranchés. À relire
 - **Autonomie estimée** (« il reste X heures ») : non.
 - **Mode discret** (orque seul, sans montant) : non.
 - **Application de bureau Windows** comme livrable principal : non, le plugin suffit.
+- **Plage du graphique** : trois pastilles (7 j / 24 h / 1 h) plutôt qu'un curseur ou un zoom, parce qu'un clic doit suffire. Le choix est mémorisé, et tout ce qui dépend du temps (courbe, dépense, rythme `$/h`) est recalculé sur la fenêtre — sans quoi le rythme d'une heure afficherait celui de la semaine.
 - **Détail par requête au niveau « requête au modèle »** : la requête utilisateur est l'unité ; les appels au modèle successifs sont additionnés.
 - **Attribution des baisses de solde** : au prorata du temps où chaque requête tournait pendant l'intervalle de lecture, plus une fenêtre de grâce de 3 min après la dernière réponse (DeepSeek débite après coup). Le « milieu de l'intervalle » de la version 1.0.0 laissait une requête courte sans prix ; c'est la cause du « — » qui restait dans « Dernière requête ».
 

@@ -23,7 +23,7 @@
     const S = 1000
 
     // readings bracketing each request window, as the real widget would collect them
-    const readings = [
+    const recent = [
       { t: now - 605 * S, v: 12.60 },
       { t: now - 585 * S, v: 12.59 },
       { t: now - 305 * S, v: 12.58 },
@@ -31,6 +31,12 @@
       { t: now - 65 * S, v: 12.39 },
       { t: now - 45 * S, v: 12.34 },
     ]
+    // a week of older samples, so the 7 j / 24 h / 1 h ranges look different
+    const older = []
+    for (let step = 28; step >= 1; step -= 1) {
+      older.push({ t: now - step * 6 * 3600 * S, v: 14.8 - (step * 2.2) / 28 })
+    }
+    const readings = [...older, ...recent]
     const key = ms => String(Math.round(ms))
     // empty history on purpose: the prices must come back from the remembered map
     localStorage.setItem('orcale-history', JSON.stringify(location.search.includes('nohist') ? [] : readings))
@@ -179,11 +185,26 @@
           log('costs ' + JSON.stringify(costs))
           const stats = [...document.querySelectorAll('.ob-stat b')].map(n => n.textContent)
           log('stats ' + JSON.stringify(stats))
+          const dots = () => document.querySelectorAll('.ob-spark-svg circle').length
+          log(`dots 7d=${dots()}`)
           const svg = document.querySelector('.ob-spark-svg')
           if (svg) {
             const r = svg.getBoundingClientRect()
             svg.dispatchEvent(new MouseEvent('mousemove', { clientX: r.left + r.width * 0.55, clientY: r.top + r.height / 2, bubbles: true }))
             setTimeout(() => log('tip=' + ((document.querySelector('.ob-spark-tip') || {}).textContent || '')), 150)
+          }
+          // ?range=<index> clicks the 7 j / 24 h / 1 h button and counts the dots
+          const ranges = [...document.querySelectorAll('.ob-range-btn')]
+          const wanted = new URLSearchParams(location.search).get('range')
+          if (wanted !== null) {
+            log('ranges=' + JSON.stringify(ranges.map(b => b.textContent)))
+            const button = ranges[Number(wanted)]
+            if (button) {
+              button.click()
+              setTimeout(() => log(`dots ${button.textContent.trim()}=${dots()}`), 250)
+            } else {
+              log('range button missing')
+            }
           }
         }, 500)
       }, 400)

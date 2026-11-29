@@ -13,7 +13,7 @@ A small orca that lives in the [DeepSeek Harness](https://github.com/deepseek-ai
 - **Live balance** — reads `/user/balance` from the DeepSeek platform through your stored `DEEPSEEK_API_KEY`.
 - **Real cost per request** — one request is one message plus the whole answer that follows. Its price is not estimated from a token table: it is the balance that actually left the account during that window.
 - **Per-chat memory** — every chat keeps its own starting balance and its measured request prices, so coming back to a chat still shows what it cost.
-- **7-day curve** — one dot per balance reading (hover a dot for time and amount), plus today's spending and the current burn rate in `$/h`.
+- **Spending curve with three windows** — 7 days, 24 hours or the last hour, one dot per balance reading (hover a dot for time and amount), plus the spend and the burn rate in `$/h` for the window you picked. The choice is remembered.
 - **Alert threshold** — the orca turns amber under your threshold, red under half of it, and can raise one system notification per level change (at most once every 6 hours).
 - **Two modes** — a pill in the composer dock, or a draggable floating badge over the page.
 - **Two portraits, driven by what the chat is doing** — only the orca's head shows while nothing runs; as long as the app's “Deep diving” badge is on screen, only its tail shows. The badge stays up through the short gaps inside a turn, so the portrait does not flicker between two model calls.
