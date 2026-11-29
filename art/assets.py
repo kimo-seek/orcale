@@ -3,15 +3,15 @@ import pathlib
 
 # Regenerates the two avatars embedded in client.js, and icon.png.
 #   python art/assets.py
-# Two states: the head above the surface at rest, the orca out of the water
-# while a reply is being written.
+# Two states: the head above the surface at rest, the tail out of the water
+# while the orca is working (it dives and hunts, only the tail shows).
 base = pathlib.Path(__file__).resolve().parent.parent
 
 HEAD = base / "art" / "orca-head.png"     # already square, 160 px
-WORK = base / "art" / "orca-active.png"   # the orca out of the water
+TAIL = base / "art" / "orca-tail.png"     # tail above the surface, splash
 
 # (centre x, centre y, side) as a fraction of the shorter side of the source.
-WORK_CROP = (0.43, 0.57, 0.52)
+TAIL_CROP = (0.50, 0.45, 0.70)
 
 
 def crop(src, spec):
@@ -24,7 +24,7 @@ def crop(src, spec):
 
 
 head = Image.open(HEAD).convert("RGB")
-work = crop(Image.open(WORK).convert("RGB"), WORK_CROP)
+work = crop(Image.open(TAIL).convert("RGB"), TAIL_CROP)
 
 for name, image in (("head", head), ("work", work)):
     image.resize((160, 160), Image.LANCZOS).save(base / "art" / f"face-{name}.png", optimize=True)

@@ -10,7 +10,7 @@ Court refusé/pris pour ne pas revenir sur des choix déjà tranchés. À relire
 ## Pris
 
 - **Format** : plugin DSH (bundle `orcale`), pas une application séparée.
-- **Artwork** : deux dessins fournis par l'utilisateur (`art/orca-active.png` orque hors de l'eau) et le portrait de tête d'origine (`art/orca-head.png`), recadrés par `art/assets.py` puis embarqués en base64 dans `client.js`. L'ancienne silhouette vectorielle PhyloPic a été abandonnée, et le dessin « queue qui plonge » a été retiré : deux images se ressemblaient trop et l'alternance devenait illisible.
+- **Artwork** : deux dessins fournis par l'utilisateur (`art/orca-tail.png` queue hors de l'eau avec éclaboussures) et le portrait de tête d'origine (`art/orca-head.png`), recadrés par `art/assets.py` puis embarqués en base64 dans `client.js`. L'ancienne silhouette vectorielle PhyloPic a été abandonnée. L'orque en plein saut a été retiré : pour l'état « en cours », c'est la queue seule qui a été retenue.
 - **Deux vues** : un résumé compact au clic, et une grande fenêtre via « Voir le détail › ».
 - **Deux modes** : `Barre` (pastille dans `conversation.composer.dock`) et `Flottant` (pastille déplaçable, via portail).
 - **Vocabulaire** : « requête » = un message de l'utilisateur + toute la réponse qui suit. Jamais « tour ».
@@ -18,7 +18,7 @@ Court refusé/pris pour ne pas revenir sur des choix déjà tranchés. À relire
 - **État par chat** : `chats[sessionId]` pour le solde de départ, `costs[sessionId][heureRequête]` pour les prix mémorisés. Une seule session ne suffisait pas : au retour sur un chat, tout tombait à « — ».
 - **Persistance** : `~/.dsh/orcale/state.json` via `/orcale/store`, parce que l'interface change de port à chaque lancement (le `localStorage` repart à zéro).
 - **Placement des panneaux** : au-dessus de la pastille si la place existe, sinon en dessous ; le grand panneau est centré et borné à la fenêtre.
-- **Animation** : deux états pilotés par la session — tête au repos, orque hors de l'eau pendant la réponse — avec ondulation du portrait et pulsation du liseré pendant le travail. Fondu de 0,5 s entre les états, `prefers-reduced-motion` respecté. Un anti-rebond de 1,2 s empêche les trous d'un tour avec outils de faire clignoter le portrait.
+- **Animation** : deux états — tête au repos, queue pendant le travail — avec ondulation du portrait et pulsation du liseré. L'état de travail suit l'élément `[data-chat-running]` que la vue chat affiche tant que son badge « Réflexion approfondie » est visible : c'est le seul signal qui couvre aussi les trous entre deux appels au modèle. Repli sur `partial` / `runningCalls` si l'élément est absent. Fondu de 0,5 s, maintien de 500 ms en sortie, `prefers-reduced-motion` respecté.
 
 ## Écarté par l'utilisateur (ne pas reproposer tel quel)
 
@@ -36,7 +36,7 @@ Court refusé/pris pour ne pas revenir sur des choix déjà tranchés. À relire
 - **Host vs Client** : modifier `index.js` demande un redémarrage complet de DSH ; modifier `client.js` demande un Ctrl+R. Les routes pilotées par une ancienne version Host répondent 404.
 - **Captures** : la fenêtre DSH dépasse le bas de l'écran ; `PrintWindow` la capture quand même. Edge headless ne peint pas les portails ajoutés après coup — utiliser `art/harness.html` et lire les mesures dans le log.
 - **Port de l'interface** : change à chaque lancement, donc ne rien stocker uniquement côté navigateur.
-- **Deux portraits** : `build.py` remplace deux placeholders (`__FACE_HEAD__`, `__FACE_WORK__`) et refuse de continuer si l'un manque ; chaque nouveau portrait doit être déclaré dans `faces`. Le cadrage est une fraction réglable dans `WORK_CROP` (`art/assets.py`), pensée pour rester lisible à 20 px.
+- **Deux portraits** : `build.py` remplace deux placeholders (`__FACE_HEAD__`, `__FACE_WORK__`) et refuse de continuer si l'un manque. Le cadrage est une fraction réglable dans `TAIL_CROP` (`art/assets.py`), pensée pour rester lisible à 20 px.
 
 ## Commandes utiles
 

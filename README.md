@@ -2,7 +2,7 @@
 
 A small orca that lives in the [DeepSeek Harness](https://github.com/deepseek-ai) composer dock. It watches your DeepSeek balance, shows what each request actually cost, and keeps a 7-day curve of your spending.
 
-| At rest — just the head | While a reply streams — out of the water |
+| At rest — just the head | Working — only the tail shows |
 | --- | --- |
 | ![At rest](art/idle.png) | ![Working](art/small.png) |
 
@@ -16,7 +16,7 @@ A small orca that lives in the [DeepSeek Harness](https://github.com/deepseek-ai
 - **7-day curve** — one dot per balance reading (hover a dot for time and amount), plus today's spending and the current burn rate in `$/h`.
 - **Alert threshold** — the orca turns amber under your threshold, red under half of it, and can raise one system notification per level change (at most once every 6 hours).
 - **Two modes** — a pill in the composer dock, or a draggable floating badge over the page.
-- **Two portraits, driven by what the app is doing** — only the orca's head shows while nothing runs, and it comes out of the water for as long as a reply is being written.
+- **Two portraits, driven by what the chat is doing** — only the orca's head shows while nothing runs; as long as the app's “Deep diving” badge is on screen, only its tail shows. The badge stays up through the short gaps inside a turn, so the portrait does not flicker between two model calls.
 - **Honest failures** — missing key, 401, 402, 429, network, empty answer: each has its own message and a retry button, and the last known balance stays visible with an age instead of a blank.
 
 ## Requirements
@@ -84,7 +84,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Français
 
-Un petit orque dans la barre de saisie de DeepSeek Harness. Il affiche le solde du compte DeepSeek, le **coût réel de chaque requête** (la baisse du solde pendant la requête, pas une estimation au token), une **courbe sur 7 jours**, un seuil d'alerte avec notification. **Au repos, seule sa tête dépasse** ; pendant toute la réponse, il est hors de l'eau.
+Un petit orque dans la barre de saisie de DeepSeek Harness. Il affiche le solde du compte DeepSeek, le **coût réel de chaque requête** (la baisse du solde pendant la requête, pas une estimation au token), une **courbe sur 7 jours**, un seuil d'alerte avec notification. **Au repos seule sa tête dépasse** ; tant que l'indicateur « Réflexion approfondie » reste affiché, on ne voit que sa queue.
 
 Deux modes : pastille dans la barre, ou badge flottant déplaçable. Chaque chat garde son solde de départ et ses prix mesurés, même après y être revenu.
 

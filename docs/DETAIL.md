@@ -33,8 +33,8 @@ Le port de l'interface change à chaque lancement, donc le `localStorage` repart
 ## Autres comportements
 
 - **Animations** : l'orque ondule et son liseré pulse pendant une réponse. Désactivé par `prefers-reduced-motion`.
-- **Deux portraits, pilotés par l'activité** : au repos seule la tête dépasse (`face-head.png`) ; tant qu'une réponse s'écrit, l'orque est hors de l'eau (`face-work.png`). Les deux images sont empilées dans le même cercle, une seule est opaque à la fois, croisement en fondu de 0,5 s — donc aucun flash. `prefers-reduced-motion` supprime le fondu et l'ondulation.
-- **Anti-rebond** : l'état « en cours » s'allume immédiatement mais ne s'éteint qu'après 1,2 s sans activité. Un tour avec outils quitte et reprend l'état actif plusieurs fois ; sans ce délai le portrait clignotait. Mesuré dans le banc d'essai : sept bascules de 400 ms ne produisent plus qu'un seul changement visuel.
+- **Deux portraits, pilotés par l'indicateur de travail** : au repos seule la tête dépasse (`face-head.png`) ; tant que le badge « Réflexion approfondie » de la vue chat est à l'écran, seule la queue dépasse (`face-work.png`). Le signal n'est pas une minuterie : le plugin observe la présence de l'élément `[data-chat-running]`, celui que DSH affiche pour tout le tour (y compris pendant les trous entre deux appels au modèle). Si cet élément n'existe pas, il retombe sur l'état de session (`partial` / `runningCalls`). Les deux images sont empilées dans le même cercle, croisement en fondu de 0,5 s, plus un maintien de 500 ms pour lisser la sortie. `prefers-reduced-motion` supprime le fondu et l'ondulation.
+- **Anti-rebond** : l'état « en cours » s'allume immédiatement mais ne s'éteint qu'après 500 ms sans activité. Mesuré dans le banc d'essai : neuf bascules de 400 ms du badge (ou de l'état de session) ne produisent qu'un seul changement visuel.
 - **Erreurs explicites** : clé absente, 401, 402, 429, réseau, réponse vide — chacune avec « Réessayer ».
 - **Dernier solde connu** : affiché estampillé « il y a N min » si l'API ne répond plus.
 - **Seuil d'alerte** réglable, notifications système au changement de niveau (max une toutes les 6 h).
@@ -42,4 +42,4 @@ Le port de l'interface change à chaque lancement, donc le `localStorage` repart
 
 ## Artwork
 
-Deux dessins fournis par l'utilisateur (`art/orca-active.png` orque hors de l'eau, `art/orca-head.png` portrait de tête). `art/assets.py` les recadre en `face-head.png` et `face-work.png` (160 px), embarqués en base64 dans le bundle client. L'icône du plugin est générée depuis la tête, la plus lisible en 32 px.
+Deux dessins fournis par l'utilisateur (`art/orca-tail.png` queue hors de l'eau avec éclaboussures, `art/orca-head.png` portrait de tête). `art/assets.py` les recadre en `face-head.png` et `face-work.png` (160 px), embarqués en base64 dans le bundle client. L'icône du plugin est générée depuis la tête, la plus lisible en 32 px.

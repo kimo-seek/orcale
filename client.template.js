@@ -506,6 +506,31 @@ window.__ModuleLoader__.load({
     }
 
     /**
+     * The chat view keeps a `[data-chat-running]` element on screen for the
+     * whole time its "Deep diving" status shows — including the gaps between
+     * two model calls, which is exactly when a turn looks over but is not.
+     * Watching that element keeps the portrait in step with the badge.
+     */
+    function useRunningIndicator() {
+      const [visible, setVisible] = useState(false)
+      useEffect(() => {
+        // A plain read on each mutation: the selector is one attribute test, and
+        // requestAnimationFrame can stay parked in a window that never paints.
+        const read = () => setVisible(document.querySelector('[data-chat-running]') !== null)
+        read()
+        const observer = new MutationObserver(read)
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['data-chat-running', 'data-holding'],
+        })
+        return () => observer.disconnect()
+      }, [])
+      return visible
+    }
+
+    /**
      * A boolean that switches on at once and off only after `holdMs` without
      * activity — so a short gap inside one turn does not look like the end.
      */
@@ -892,8 +917,11 @@ window.__ModuleLoader__.load({
           })
         : false
       // A turn with tool calls drops out of "busy" for a moment between two
-      // model calls; without this hold the portrait would flip back and forth.
-      const swimming = useStableFlag(busy, 1_200)
+      // model calls. The running badge stays on screen through those gaps, so
+      // it decides; the session flag is only a fallback when the badge is not
+      // rendered at all.
+      const indicator = useRunningIndicator()
+      const swimming = useStableFlag(busy || indicator, 500)
 
       // Restore persisted chat starts, recorded costs and balance history.
       const [restored, setRestored] = useState(false)

@@ -92,16 +92,32 @@
       legacy: { ...chatSnapshot.legacy, partial: busy ? { text: 'streaming' } : null },
     })
     // ?flicker=1 imitates the gap between two model calls inside one turn:
-    // seven flips of 400 ms, ending idle, so the debounce must collapse them
+    // nine flips of 400 ms, ending idle, so the debounce must collapse them
     // into a single switch to "resting".
+    // ?flicker=1&indicator=1 plays the same gaps on the [data-chat-running]
+    // element the real chat view renders, with the session saying idle.
+    const indicatorMode = location.search.includes('indicator')
+    let badge = null
+    if (indicatorMode) {
+      chatSnapshot.legacy.partial = null
+      badge = document.createElement('div')
+      badge.setAttribute('data-chat-running', '')
+      badge.style.display = 'none'
+      document.body.appendChild(badge)
+    }
     if (location.search.includes('flicker')) {
       setTimeout(() => {
         let on = true
-        let left = 7
-        log('flicker: 7 flips de 400ms')
+        let left = 9
+        log(`flicker ${indicatorMode ? 'indicator' : 'session'}: 9 flips de 400ms`)
         const id = setInterval(() => {
           on = !on
-          setBusy(on)
+          if (indicatorMode) {
+            if (on) document.body.appendChild(badge)
+            else badge.remove()
+          } else {
+            setBusy(on)
+          }
           if (--left === 0) clearInterval(id)
         }, 400)
       }, 1200)
@@ -174,3 +190,4 @@
     }, 900)
   </script>
 </body></html>
+
