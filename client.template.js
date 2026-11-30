@@ -25,33 +25,38 @@ window.__ModuleLoader__.load({
      */
     const SCENE_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <linearGradient id="water-__ID__" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2f5288"/>
-          <stop offset=".5" stop-color="#16294c"/>
-          <stop offset="1" stop-color="#07142a"/>
-        </linearGradient>
-        <g id="orca-__ID__" stroke="#7f9be8" stroke-opacity=".3" stroke-width=".7">
-          <path d="M114 30 C112 24 106 20 98 18 C88 16 78 16 66 16 L60 16 C56 5 50 1 46 2 C48 8 49 12 49 17 C38 20 26 24 18 27 C15 28 13 29 13 29 C13 30 15 31 18 32 C28 36 42 39 56 39 C72 39 88 36 100 33 C107 31 112 30 114 30 Z" fill="#0d1526"/>
-          <path d="M60 16 C56 5 50 1 46 2 C48 8 49 12 49 17 Z" fill="#0d1526"/>
-          <path d="M13 29 C7 24 2 20 0 17 C4 24 4 33 0 40 C5 35 9 32 13 32 Z" fill="#0d1526"/>
-          <path d="M85 36 C82 43 76 47 69 49 C77 49 85 44 90 37 Z" fill="#1e2f4e"/>
-          <path d="M110 32 C102 36 90 38 76 38.5 C62 39 48 38 36 35 C46 37.5 60 39 74 38.5 C88 38 102 35 110 32 Z" fill="#e6ecff"/>
-          <ellipse cx="99" cy="23" rx="5.5" ry="2.6" fill="#e6ecff" transform="rotate(-10 99 23)"/>
-          <circle cx="102" cy="24" r="1.4" fill="#0a1020"/>
+        <g id="orca-__ID__" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M114 30 C112 24 106 20 98 18 C88 16 78 16 66 16 L60 16 C56 5 50 1 46 2 C48 8 49 12 49 17 C38 20 28 23 21 27 C19 28 19 31 21 32 C29 36 42 39 56 39 C72 39 88 36 100 33 C107 31 112 30 114 30 Z"
+            fill="#4d6bfe" stroke="#4d6bfe" stroke-width="2.4"/>
+          <path d="M85 36 C82 43 76 47 69 49 C77 49 85 44 90 37 Z" fill="#3a55dd" stroke="#3a55dd" stroke-width="1.8"/>
+          <path d="M110 32 C102 36 90 38 76 38.5 C62 39 48 38 36 35 C46 37.5 60 39 74 38.5 C88 38 102 35 110 32 Z" fill="#eef3ff"/>
+          <ellipse cx="99" cy="23" rx="5.4" ry="2.5" fill="#eef3ff" transform="rotate(-10 99 23)"/>
+          <circle cx="102" cy="24" r="1.5" fill="#0b1220"/>
         </g>
+        <path id="tail-__ID__" d="M23 29 C13 25 5 22 1 18 C5 24 5 32 1 39 C7 35 13 32 21 31 Z"
+          fill="#4d6bfe" stroke="#4d6bfe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
       </defs>
-      <rect width="100" height="100" fill="url(#water-__ID__)"/>
-      <path d="M0 24 C16 21 28 27 46 25 C64 23 80 28 100 25" fill="none" stroke="#8fa8e8" stroke-opacity=".3" stroke-width=".9"/>
-      <g class="ob-scene-fish"><path d="M4 52 c3-1.6 6-1 7.5 0 -1.5 1-4.5 1.6-7.5 0 z M12 52 l3-2 v4 z" fill="#9fb4ea"/></g>
-      <g class="ob-scene-fish ob-scene-fish-b"><path d="M4 70 c3-1.6 6-1 7.5 0 -1.5 1-4.5 1.6-7.5 0 z M12 70 l3-2 v4 z" fill="#9fb4ea"/></g>
-      <g class="ob-scene-orca ob-scene-orca-a"><use href="#orca-__ID__" transform="translate(12,21) scale(.66)"/></g>
-      <g class="ob-scene-orca ob-scene-orca-b"><use href="#orca-__ID__" transform="translate(12,21) scale(.66)"/></g>
+      <g class="ob-scene-fish"><path d="M6 40 c3-1.5 6-1 7.4 0 -1.4 1-4.4 1.5-7.4 0 z M14 40 l3-2 v4 z" fill="#9db4ff"/></g>
+      <g class="ob-scene-fish ob-scene-fish-b"><path d="M6 62 c3-1.5 6-1 7.4 0 -1.4 1-4.4 1.5-7.4 0 z M14 62 l3-2 v4 z" fill="#9db4ff"/></g>
+      <g class="ob-scene-orca">
+        <g transform="translate(9,24) scale(.7)">
+          <use href="#orca-__ID__"/>
+          <g class="ob-tail ob-tail-slow">
+            <animateTransform attributeName="transform" type="rotate" values="-6 20 30; 7 20 30; -6 20 30" dur="1.7s" repeatCount="indefinite"/>
+            <use href="#tail-__ID__"/>
+          </g>
+          <g class="ob-tail ob-tail-fast">
+            <animateTransform attributeName="transform" type="rotate" values="-12 20 30; 13 20 30; -12 20 30" dur="0.62s" repeatCount="indefinite"/>
+            <use href="#tail-__ID__"/>
+          </g>
+        </g>
+      </g>
       <g class="ob-scene-dots">
-        <circle class="ob-scene-dot" cx="26" cy="78" r="1.1" fill="#bcd0ff"/>
-        <circle class="ob-scene-dot" cx="58" cy="88" r=".8" fill="#bcd0ff"/>
-        <circle class="ob-scene-dot" cx="74" cy="72" r="1.3" fill="#bcd0ff"/>
-        <circle class="ob-scene-dot" cx="40" cy="92" r=".9" fill="#bcd0ff"/>
-        <circle class="ob-scene-dot" cx="84" cy="84" r=".7" fill="#bcd0ff"/>
+        <circle class="ob-scene-dot" cx="30" cy="82" r="1.6" fill="#9db4ff"/>
+        <circle class="ob-scene-dot" cx="62" cy="90" r="1.1" fill="#9db4ff"/>
+        <circle class="ob-scene-dot" cx="76" cy="76" r="1.9" fill="#9db4ff"/>
+        <circle class="ob-scene-dot" cx="46" cy="94" r="1.3" fill="#9db4ff"/>
+        <circle class="ob-scene-dot" cx="86" cy="88" r="1" fill="#9db4ff"/>
       </g>
     </svg>`
 
@@ -62,6 +67,8 @@ window.__ModuleLoader__.load({
     }
 
     const SLOT = 'conversation.composer.dock'
+    const SETTINGS_SLOT = 'plugins.bundle.config'
+    const BUNDLE = 'orcale'
     const ROUTE = '/orcale/state'
     const REFRESH_MS = 120_000
     const SMALL_WIDTH = 300
@@ -91,6 +98,7 @@ window.__ModuleLoader__.load({
         look: 'Habillage',
         lookClassic: 'Portraits',
         lookDive: 'Plongée',
+        lookNote: "S'applique tout de suite au widget, sans redémarrer DSH.",
         swimming: 'Réponse en cours',
         chat: 'Ce chat',
         lastRequest: 'Dernière requête',
@@ -145,6 +153,7 @@ window.__ModuleLoader__.load({
         look: 'Look',
         lookClassic: 'Portraits',
         lookDive: 'Dive',
+        lookNote: 'Applies to the widget straight away, no DSH restart.',
         swimming: 'Replying',
         chat: 'This chat',
         lastRequest: 'Last request',
@@ -1029,6 +1038,25 @@ window.__ModuleLoader__.load({
           }, h(RefreshIcon))))
     }
 
+    /** The Plugins-page card: pick the avatar look without opening the widget. */
+    function LookCard() {
+      useStore()
+      const current = store.get().look
+      const option = (id, label) => h('button', {
+        key: id,
+        type: 'button',
+        className: 'ob-range-btn' + (current === id ? ' ob-range-on' : ''),
+        'aria-pressed': current === id,
+        onClick: () => store.set({ look: id }),
+      }, label)
+      return h('div', { className: 'ob-card' },
+        h('span', { className: 'ob-card-title' }, t.look),
+        h('div', { className: 'ob-range' },
+          option('classic', t.lookClassic),
+          option('dive', t.lookDive)),
+        h('p', { className: 'ob-card-note' }, t.lookNote))
+    }
+
     function OrcaWidget(props) {
       const pref = useStore()
       const { data, loading, refresh, reload } = useBalance()
@@ -1404,45 +1432,47 @@ window.__ModuleLoader__.load({
       .ob-tone-warn { box-shadow: 0 0 0 1px rgba(240,180,80,.65), 0 0 10px rgba(240,180,80,.30); }
       .ob-tone-danger { box-shadow: 0 0 0 1px rgba(232,96,108,.75), 0 0 10px rgba(232,96,108,.35); }
 
-      /* Dive look: a flat vector orca in a small underwater window. At the
-         surface it bobs; while a reply runs it keeps heading down, out of a
-         loop, with bubbles and the odd fish going by. */
-      .ob-av-scene { background: #0a1730; }
+      /* Dive look: a rounded vector orca in DeepSeek blue, no background of
+         its own. At the surface it swims with a slow tail beat; while a reply
+         runs it noses down and keeps going, tail beating faster, bubbles
+         rising past it. */
       .ob-scene { position: absolute; inset: 0; display: block; }
       .ob-scene svg { width: 100%; height: 100%; display: block; }
-      .ob-av-scene .ob-scene-orca { transform-box: view-box; transform-origin: 50% 50%; }
+      .ob-scene-orca { transform-box: view-box; transform-origin: 50% 50%; }
       .ob-av-scene:not(.ob-swimming) .ob-scene-orca { animation: ob-surface 4.2s ease-in-out infinite; }
-      .ob-av-scene:not(.ob-swimming) .ob-scene-orca-b { display: none; }
-      .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 3.6s linear infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-orca-b { animation-delay: -1.8s; }
+      .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 3.4s ease-in-out infinite; }
+      .ob-tail-fast { display: none; }
+      .ob-av-scene:not(.ob-swimming) .ob-tail-slow { display: inline; }
+      .ob-av-scene:not(.ob-swimming) .ob-tail-fast { display: none; }
+      .ob-av-scene.ob-swimming .ob-tail-slow { display: none; }
+      .ob-av-scene.ob-swimming .ob-tail-fast { display: inline; }
       .ob-scene-dot, .ob-scene-fish { opacity: 0; }
-      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 3.6s linear infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.8s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -1.6s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -2.4s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(5) { animation-delay: -3s; }
-      .ob-av-scene.ob-swimming .ob-scene-fish { animation: ob-pass 7s linear infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-fish-b { animation-duration: 9.5s; animation-delay: -3s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 3.4s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.7s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -1.5s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -2.2s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(5) { animation-delay: -2.9s; }
+      .ob-av-scene.ob-swimming .ob-scene-fish { animation: ob-pass 6.5s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-fish-b { animation-duration: 9s; animation-delay: -2.6s; }
       @keyframes ob-surface {
         0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-        50% { transform: translateY(-2.4px) rotate(1.5deg); }
+        50% { transform: translateY(-2.6px) rotate(1.5deg); }
       }
+      /* nose down: positive rotation on a shape that faces right */
       @keyframes ob-dive {
-        0% { transform: translate(-4px, -12px) rotate(-24deg); opacity: 0; }
-        14% { opacity: 1; }
-        76% { opacity: 1; }
-        100% { transform: translate(16px, 56px) rotate(-24deg); opacity: 0; }
+        0%, 100% { transform: translate(-1.5px, -3px) rotate(19deg); }
+        50% { transform: translate(1.5px, 4px) rotate(23deg); }
       }
       @keyframes ob-rise {
-        0% { transform: translateY(12px); opacity: 0; }
-        22% { opacity: .6; }
-        100% { transform: translateY(-66px); opacity: 0; }
+        0% { transform: translateY(14px); opacity: 0; }
+        20% { opacity: .75; }
+        100% { transform: translateY(-74px); opacity: 0; }
       }
       @keyframes ob-pass {
-        0% { transform: translateX(-14px); opacity: 0; }
-        15% { opacity: .45; }
-        85% { opacity: .45; }
-        100% { transform: translateX(112px); opacity: 0; }
+        0% { transform: translateX(-16px); opacity: 0; }
+        18% { opacity: .5; }
+        82% { opacity: .5; }
+        100% { transform: translateX(110px); opacity: 0; }
       }
       .ob-look {
         display: flex;
@@ -1454,6 +1484,10 @@ window.__ModuleLoader__.load({
         font-size: 11px;
       }
       .ob-look .ob-range { margin: 0; }
+      .ob-card { display: flex; flex-direction: column; gap: 8px; padding: 2px 0; }
+      .ob-card-title { font-size: 12px; color: var(--dsw-alias-label-secondary, #b8c3d6); }
+      .ob-card .ob-range { margin: 0; }
+      .ob-card-note { margin: 0; font-size: 11px; color: var(--dsw-alias-label-quaternary, #6b778a); }
       @media (prefers-reduced-motion: reduce) {
         .ob-av-scene .ob-scene-orca, .ob-av-scene .ob-scene-dot, .ob-av-scene .ob-scene-fish { animation: none !important; }
       }
@@ -1766,6 +1800,13 @@ window.__ModuleLoader__.load({
           id: 'orcale',
           order: 6,
         }, OrcaWidget))
+
+        // The Plugins page shows this card in the Orcale row, so the look can
+        // be changed without opening the widget.
+        ctx.slots.inject(SETTINGS_SLOT, () => ctx.slots.register({
+          name: SETTINGS_SLOT,
+          key: BUNDLE,
+        }, LookCard))
       },
     }
   },

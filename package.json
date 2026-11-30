@@ -1,6 +1,6 @@
 {
   "name": "orcale",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "A small orca in the DSH composer dock: live DeepSeek balance, the real cost of each request, and the 7-day balance curve.",
   "type": "module",

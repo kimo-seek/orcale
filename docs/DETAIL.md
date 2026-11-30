@@ -37,8 +37,8 @@ Le port de l'interface change à chaque lancement, donc le `localStorage` repart
 ## Autres comportements
 
 - **Animations** : l'orque ondule et son liseré pulse pendant une réponse. Désactivé par `prefers-reduced-motion`.
-- **Deux habillages, réglables dans le panneau** (`Habillage` → *Portraits* / *Plongée*, mémorisé dans `look`) :
-  - **Plongée** (par défaut) : une orque vectorielle de profil nage en surface, puis, tant que le badge de travail est affiché, elle descend en boucle vers le fond en restant inclinée, avec des bulles qui remontent et deux petits poissons qui passent. Deux copies décalées d'une demi-période assurent une descente continue sans coupure.
+- **Deux habillages, réglables à deux endroits** (page **Plugins**, carte « Habillage » de la ligne Orcale, et fenêtre détaillée ; mémorisé dans `look`) :
+  - **Plongée** (par défaut) : une orque vectorielle arrondie, bleu DeepSeek, sans fond, nage en surface avec un battement de queue lent ; tant que le badge de travail est affiché, elle pique du nez (rotation positive, ~20°), bat de la queue plus vite et les bulles remontent devant elle.
   - **Portraits** : la tête au repos, la queue hors de l'eau pendant le travail.
 - **Deux portraits, pilotés par l'indicateur de travail** : au repos seule la tête dépasse (`face-head.png`) ; tant que le badge « Réflexion approfondie » de la vue chat est à l'écran, seule la queue dépasse (`face-work.png`). Le signal n'est pas une minuterie : le plugin observe la présence de l'élément `[data-chat-running]`, celui que DSH affiche pour tout le tour (y compris pendant les trous entre deux appels au modèle). Si cet élément n'existe pas, il retombe sur l'état de session (`partial` / `runningCalls`). Les deux images sont empilées dans le même cercle, croisement en fondu de 0,5 s, plus un maintien de 500 ms pour lisser la sortie. `prefers-reduced-motion` supprime le fondu et l'ondulation.
 - **Anti-rebond** : l'état « en cours » s'allume immédiatement mais ne s'éteint qu'après 500 ms sans activité. Mesuré dans le banc d'essai : neuf bascules de 400 ms du badge (ou de l'état de session) ne produisent qu'un seul changement visuel.

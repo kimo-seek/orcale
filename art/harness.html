@@ -147,13 +147,26 @@
             effect: fn => { fn(); return () => {} },
             slots: {
               inject: (name, fn) => { log('inject ' + name); fn() },
-              register: (options, Component) => { log('register ' + options.id); window.__Orca = Component; return () => {} },
+              register: (options, Component) => {
+              log('register ' + options.id + ' / ' + options.name)
+              if (options.name === 'conversation.composer.dock') window.__Orca = Component
+              else window.__OrcaCard = Component
+              return () => {}
+            },
             },
           }
           mod.apply(ctx)
           ReactDOM.createRoot(document.getElementById('root')).render(
             React.createElement(window.__Orca, { useChat: fakeUseChat, useProjection: fakeUseProjection, sessionId: 'session-1' }))
           log('mounted')
+          if (window.__OrcaCard && location.search.includes('card')) {
+            const card = document.createElement('div')
+            card.id = 'card'
+            card.style.cssText = 'margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#101826;max-width:320px'
+            document.body.appendChild(card)
+            ReactDOM.createRoot(card).render(React.createElement(window.__OrcaCard, {}))
+            log('card mounted')
+          }
         } catch (error) {
           log('ERROR ' + (error && error.message))
         }
@@ -175,6 +188,21 @@
       }
     }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true })
 
+    // ?motion=1 samples the orca transform twice, to prove the CSS animation
+    // really advances (a screenshot catches one instant only).
+    if (location.search.includes('motion')) {
+      setTimeout(() => {
+        const node = document.querySelector('.ob-scene-orca')
+        if (!node) { log('motion: no scene'); return }
+        const first = getComputedStyle(node).transform
+        setTimeout(() => {
+          const second = getComputedStyle(node).transform
+          log(`motion a=${first}`)
+          log(`motion b=${second}`)
+          log('motion changed=' + (first !== second))
+        }, 420)
+      }, 1400)
+    }
     const rectOf = sel => {
       const el = document.querySelector(sel)
       if (!el) return sel + '=missing'

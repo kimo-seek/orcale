@@ -16,7 +16,9 @@ A small orca that lives in the [DeepSeek Harness](https://github.com/deepseek-ai
 - **Spending curve with three windows** — 7 days, 24 hours or the last hour, one dot per balance reading (hover a dot for time and amount), plus the spend and the burn rate in `$/h` for the window you picked. The choice is remembered.
 - **Alert threshold** — the orca turns amber under your threshold, red under half of it, and can raise one system notification per level change (at most once every 6 hours).
 - **Two modes** — a pill in the composer dock, or a draggable floating badge over the page.
-- **Two looks, switchable in the panel** — *Dive* (default): a flat vector orca swims at the surface, then keeps heading down, tilted, with bubbles and the odd fish going past for as long as a reply runs. *Portraits*: the drawn head at rest and the tail out of the water while it works. The choice is remembered.
+- **Two looks, switchable in two places** — on the Plugins page (the card in the Orcale row) and in the detail window. *Dive* (default): a rounded vector orca in DeepSeek blue swims at the surface, then noses down and keeps going, tail beating, with bubbles rising past it. *Portraits*: the drawn head at rest and the tail out of the water while it works. The choice is remembered.
+
+![Look setting on the Plugins page](art/settings.png)
 - **Honest failures** — missing key, 401, 402, 429, network, empty answer: each has its own message and a retry button, and the last known balance stays visible with an age instead of a blank.
 
 ## Requirements
