@@ -2,9 +2,9 @@
 
 A small orca that lives in the [DeepSeek Harness](https://github.com/deepseek-ai) composer dock. It watches your DeepSeek balance, shows what each request actually cost, and keeps a 7-day curve of your spending.
 
-| At rest — just the head | Working — only the tail shows |
+| At the surface | Diving while a reply runs |
 | --- | --- |
-| ![At rest](art/idle.png) | ![Working](art/small.png) |
+| ![At the surface](art/idle.png) | ![Diving](art/small.png) |
 
 ![Orcale detail panel](art/large.png)
 
@@ -16,7 +16,7 @@ A small orca that lives in the [DeepSeek Harness](https://github.com/deepseek-ai
 - **Spending curve with three windows** — 7 days, 24 hours or the last hour, one dot per balance reading (hover a dot for time and amount), plus the spend and the burn rate in `$/h` for the window you picked. The choice is remembered.
 - **Alert threshold** — the orca turns amber under your threshold, red under half of it, and can raise one system notification per level change (at most once every 6 hours).
 - **Two modes** — a pill in the composer dock, or a draggable floating badge over the page.
-- **Two portraits, driven by what the chat is doing** — only the orca's head shows while nothing runs; as long as the app's “Deep diving” badge is on screen, only its tail shows. The badge stays up through the short gaps inside a turn, so the portrait does not flicker between two model calls.
+- **Two looks, switchable in the panel** — *Dive* (default): a flat vector orca swims at the surface, then keeps heading down, tilted, with bubbles and the odd fish going past for as long as a reply runs. *Portraits*: the drawn head at rest and the tail out of the water while it works. The choice is remembered.
 - **Honest failures** — missing key, 401, 402, 429, network, empty answer: each has its own message and a retry button, and the last known balance stays visible with an age instead of a blank.
 
 ## Requirements
@@ -74,7 +74,7 @@ Design notes and rejected options live in [DECISIONS.md](DECISIONS.md); behaviou
 
 ## Credits
 
-The orca artwork was drawn for this project by its author: the tail waits under the surface, the orca leaps once a reply streams. Plugin icon generated from the leaping portrait.
+The orca artwork was drawn for this project by its author. The Dive look is a flat vector orca drawn for the plugin; the plugin icon is generated from the drawn head.
 
 ## License
 

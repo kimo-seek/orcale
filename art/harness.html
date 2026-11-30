@@ -43,6 +43,7 @@
     localStorage.setItem('orcale-pref', JSON.stringify({
       mode: 'dock',
       threshold: 2,
+      look: location.search.includes('classic') ? 'classic' : 'dive',
       chats: { 'session-1': { total: 12.60, at: now - 610 * S } },
       costs: { 'session-1': { [key(now - 600 * S)]: 0.01, [key(now - 300 * S)]: 0.18, [key(now - 60 * S)]: 0.05 } },
     }))

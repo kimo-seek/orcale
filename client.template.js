@@ -17,6 +17,50 @@ window.__ModuleLoader__.load({
     const FACE_HEAD = /*__FACE_HEAD__*/
     const FACE_WORK = /*__FACE_WORK__*/
 
+    /**
+     * The "Dive" look is drawn in vector, not embedded as a bitmap: a flat orca
+     * in profile at the surface, and a small underwater scene where it heads
+     * down for as long as a reply runs. `__ID__` is replaced per instance so
+     * two copies on the page never share a gradient or symbol id.
+     */
+    const SCENE_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="water-__ID__" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f5288"/>
+          <stop offset=".5" stop-color="#16294c"/>
+          <stop offset="1" stop-color="#07142a"/>
+        </linearGradient>
+        <g id="orca-__ID__" stroke="#7f9be8" stroke-opacity=".3" stroke-width=".7">
+          <path d="M114 30 C112 24 106 20 98 18 C88 16 78 16 66 16 L60 16 C56 5 50 1 46 2 C48 8 49 12 49 17 C38 20 26 24 18 27 C15 28 13 29 13 29 C13 30 15 31 18 32 C28 36 42 39 56 39 C72 39 88 36 100 33 C107 31 112 30 114 30 Z" fill="#0d1526"/>
+          <path d="M60 16 C56 5 50 1 46 2 C48 8 49 12 49 17 Z" fill="#0d1526"/>
+          <path d="M13 29 C7 24 2 20 0 17 C4 24 4 33 0 40 C5 35 9 32 13 32 Z" fill="#0d1526"/>
+          <path d="M85 36 C82 43 76 47 69 49 C77 49 85 44 90 37 Z" fill="#1e2f4e"/>
+          <path d="M110 32 C102 36 90 38 76 38.5 C62 39 48 38 36 35 C46 37.5 60 39 74 38.5 C88 38 102 35 110 32 Z" fill="#e6ecff"/>
+          <ellipse cx="99" cy="23" rx="5.5" ry="2.6" fill="#e6ecff" transform="rotate(-10 99 23)"/>
+          <circle cx="102" cy="24" r="1.4" fill="#0a1020"/>
+        </g>
+      </defs>
+      <rect width="100" height="100" fill="url(#water-__ID__)"/>
+      <path d="M0 24 C16 21 28 27 46 25 C64 23 80 28 100 25" fill="none" stroke="#8fa8e8" stroke-opacity=".3" stroke-width=".9"/>
+      <g class="ob-scene-fish"><path d="M4 52 c3-1.6 6-1 7.5 0 -1.5 1-4.5 1.6-7.5 0 z M12 52 l3-2 v4 z" fill="#9fb4ea"/></g>
+      <g class="ob-scene-fish ob-scene-fish-b"><path d="M4 70 c3-1.6 6-1 7.5 0 -1.5 1-4.5 1.6-7.5 0 z M12 70 l3-2 v4 z" fill="#9fb4ea"/></g>
+      <g class="ob-scene-orca ob-scene-orca-a"><use href="#orca-__ID__" transform="translate(12,21) scale(.66)"/></g>
+      <g class="ob-scene-orca ob-scene-orca-b"><use href="#orca-__ID__" transform="translate(12,21) scale(.66)"/></g>
+      <g class="ob-scene-dots">
+        <circle class="ob-scene-dot" cx="26" cy="78" r="1.1" fill="#bcd0ff"/>
+        <circle class="ob-scene-dot" cx="58" cy="88" r=".8" fill="#bcd0ff"/>
+        <circle class="ob-scene-dot" cx="74" cy="72" r="1.3" fill="#bcd0ff"/>
+        <circle class="ob-scene-dot" cx="40" cy="92" r=".9" fill="#bcd0ff"/>
+        <circle class="ob-scene-dot" cx="84" cy="84" r=".7" fill="#bcd0ff"/>
+      </g>
+    </svg>`
+
+    let sceneSeq = 0
+    function sceneMarkup() {
+      sceneSeq += 1
+      return SCENE_SVG.split('__ID__').join(`s${sceneSeq}`)
+    }
+
     const SLOT = 'conversation.composer.dock'
     const ROUTE = '/orcale/state'
     const REFRESH_MS = 120_000
@@ -44,6 +88,9 @@ window.__ModuleLoader__.load({
         loading: 'Lecture du solde…',
         modeDock: 'Barre',
         modeFloat: 'Flottant',
+        look: 'Habillage',
+        lookClassic: 'Portraits',
+        lookDive: 'Plongée',
         swimming: 'Réponse en cours',
         chat: 'Ce chat',
         lastRequest: 'Dernière requête',
@@ -95,6 +142,9 @@ window.__ModuleLoader__.load({
         loading: 'Reading balance…',
         modeDock: 'Dock',
         modeFloat: 'Floating',
+        look: 'Look',
+        lookClassic: 'Portraits',
+        lookDive: 'Dive',
         swimming: 'Replying',
         chat: 'This chat',
         lastRequest: 'Last request',
@@ -228,13 +278,14 @@ window.__ModuleLoader__.load({
           notifiedAt: typeof raw.notifiedAt === 'number' ? raw.notifiedAt : 0,
           lastKnown: raw.lastKnown && typeof raw.lastKnown.total === 'number' ? raw.lastKnown : null,
           range: CURVE_RANGES.some(r => r.id === raw.range) ? raw.range : '7d',
+          look: raw.look === 'classic' ? 'classic' : 'dive',
           chats,
           costs: cleanCosts(raw.costs),
         }
       } catch {
         return {
           mode: 'dock', hidden: false, threshold: 2, pos: null, notifiedLevel: 'ok',
-          notifiedAt: 0, lastKnown: null, range: '7d', chats: {}, costs: {},
+          notifiedAt: 0, lastKnown: null, range: '7d', look: 'dive', chats: {}, costs: {},
         }
       }
     }
@@ -570,16 +621,25 @@ window.__ModuleLoader__.load({
       return stable
     }
 
-    function Orca({ size, swimming, tone, className }) {
-      // Two states only: the head above the surface at rest, the orca out of
-      // the water for as long as the reply is being written.
+    function Orca({ size, swimming, tone, className, look }) {
+      const scene = look === 'dive'
+      // Two looks: the drawn portraits, or the vector scene where the orca
+      // waits at the surface then keeps diving while a reply is written.
       return h('span', {
-        className: `ob-av${swimming ? ' ob-swimming' : ''}${tone ? ` ob-tone-${tone}` : ''}${className ? ` ${className}` : ''}`,
+        className: `ob-av${swimming ? ' ob-swimming' : ''}${tone ? ` ob-tone-${tone}` : ''}`
+          + `${scene ? ' ob-av-scene' : ''}${className ? ` ${className}` : ''}`,
         style: { width: `${size}px`, height: `${size}px` },
         'aria-hidden': true,
       },
-        h('img', { src: FACE_HEAD, alt: '', draggable: false, className: 'ob-av-head' }),
-        h('img', { src: FACE_WORK, alt: '', draggable: false, className: 'ob-av-work' }))
+        scene
+          ? h('span', {
+              className: 'ob-scene',
+              dangerouslySetInnerHTML: { __html: sceneMarkup() },
+            })
+          : [
+              h('img', { key: 'h', src: FACE_HEAD, alt: '', draggable: false, className: 'ob-av-head' }),
+              h('img', { key: 'w', src: FACE_WORK, alt: '', draggable: false, className: 'ob-av-work' }),
+            ])
     }
 
     function RefreshIcon() {
@@ -706,7 +766,7 @@ window.__ModuleLoader__.load({
         tokens ? h('div', { className: 'ob-req-tokens' }, tokens) : null)
     }
 
-    function Head({ data, lastKnown, total, hidden, swimming, level, onToggleHidden, big }) {
+    function Head({ data, lastKnown, total, hidden, swimming, level, onToggleHidden, big, look }) {
       const ready = data && data.ok === true
       const stale = !ready && lastKnown !== null
       const titleRow = onToggleHidden
@@ -722,7 +782,7 @@ window.__ModuleLoader__.load({
             }, h(EyeIcon, { off: hidden })))
         : null
       return h('div', { className: 'ob-head' },
-        h(Orca, { size: big ? 74 : 58, swimming, tone: level }),
+        h(Orca, { size: big ? 74 : 58, swimming, tone: level, look }),
         h('div', { className: 'ob-head-text' },
           titleRow,
           h('div', { className: 'ob-total' + (stale ? ' ob-total-stale' : '') },
@@ -746,7 +806,7 @@ window.__ModuleLoader__.load({
         'aria-label': t.title,
         style: { position: 'fixed', left: `${ctx.pos.left}px`, width: `${SMALL_WIDTH}px`, ...ctx.pos.anchor },
       },
-        h(Head, { data, lastKnown, total: ready ? data.total : (lastKnown ? lastKnown.total : null), hidden, swimming, level, onToggleHidden }),
+        h(Head, { data, lastKnown, total: ready ? data.total : (lastKnown ? lastKnown.total : null), hidden, swimming, level, onToggleHidden, look: ctx.look }),
 
         errorCode
           ? h('div', { className: 'ob-error' },
@@ -787,7 +847,7 @@ window.__ModuleLoader__.load({
     function LargePanel({ ctx }) {
       const {
         data, lastKnown, hidden, level, swimming, spending, history, threshold,
-        permission, mode, range, onRange, onToggleHidden, onClose, onThreshold, onNotify, onMode, onRefresh, loading,
+        permission, mode, range, look, onRange, onLook, onToggleHidden, onClose, onThreshold, onNotify, onMode, onRefresh, loading,
       } = ctx
       const ready = data && data.ok === true
       const errorCode = data && data.ok !== true ? (data.error || 'unknown') : null
@@ -866,7 +926,7 @@ window.__ModuleLoader__.load({
               type: 'button', className: 'ob-icon-btn', title: t.close, 'aria-label': t.close, onClick: onClose,
             }, h(CloseIcon)))),
 
-        h(Head, { data, lastKnown, total: ready ? data.total : (lastKnown ? lastKnown.total : null), hidden, swimming, level, big: true }),
+        h(Head, { data, lastKnown, total: ready ? data.total : (lastKnown ? lastKnown.total : null), hidden, swimming, level, big: true, look: ctx.look }),
 
         errorCode
           ? h('div', { className: 'ob-error' },
@@ -916,6 +976,22 @@ window.__ModuleLoader__.load({
             title: permission === 'granted' ? t.notifyOn : (permission === 'denied' ? t.notifyBlocked : t.notifyOff),
             'aria-label': t.notifyOn, onClick: onNotify,
           }, h(BellIcon))),
+
+        h('div', { className: 'ob-look' },
+          h('span', null, t.look),
+          h('div', { className: 'ob-range', role: 'group', 'aria-label': t.look },
+            h('button', {
+              type: 'button',
+              className: 'ob-range-btn' + (look === 'classic' ? ' ob-range-on' : ''),
+              'aria-pressed': look === 'classic',
+              onClick: () => onLook('classic'),
+            }, t.lookClassic),
+            h('button', {
+              type: 'button',
+              className: 'ob-range-btn' + (look === 'dive' ? ' ob-range-on' : ''),
+              'aria-pressed': look === 'dive',
+              onClick: () => onLook('dive'),
+            }, t.lookDive))),
 
         h('div', { className: 'ob-usage' },
           h('div', { className: 'ob-usage-head' },
@@ -1258,13 +1334,14 @@ window.__ModuleLoader__.load({
         onPointerUp,
         onClick,
       },
-        h(Orca, { size: floating ? 26 : 20, swimming, tone: level }),
+        h(Orca, { size: floating ? 26 : 20, swimming, tone: level, look: pref.look }),
         h('span', { className: 'ob-label' }, label))
 
       const ctx = {
         data, lastKnown, loading, hidden, level, swimming, spending, history, threshold: pref.threshold,
-        permission, mode: pref.mode, pos, range: pref.range,
+        permission, mode: pref.mode, pos, range: pref.range, look: pref.look,
         onToggleHidden: () => store.set({ hidden: !hidden }),
+        onLook: next => store.set({ look: next === 'classic' ? 'classic' : 'dive' }),
         onRange: next => {
           if (!CURVE_RANGES.some(entry => entry.id === next)) return
           store.set({ range: next })
@@ -1326,6 +1403,60 @@ window.__ModuleLoader__.load({
       }
       .ob-tone-warn { box-shadow: 0 0 0 1px rgba(240,180,80,.65), 0 0 10px rgba(240,180,80,.30); }
       .ob-tone-danger { box-shadow: 0 0 0 1px rgba(232,96,108,.75), 0 0 10px rgba(232,96,108,.35); }
+
+      /* Dive look: a flat vector orca in a small underwater window. At the
+         surface it bobs; while a reply runs it keeps heading down, out of a
+         loop, with bubbles and the odd fish going by. */
+      .ob-av-scene { background: #0a1730; }
+      .ob-scene { position: absolute; inset: 0; display: block; }
+      .ob-scene svg { width: 100%; height: 100%; display: block; }
+      .ob-av-scene .ob-scene-orca { transform-box: view-box; transform-origin: 50% 50%; }
+      .ob-av-scene:not(.ob-swimming) .ob-scene-orca { animation: ob-surface 4.2s ease-in-out infinite; }
+      .ob-av-scene:not(.ob-swimming) .ob-scene-orca-b { display: none; }
+      .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 3.6s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-orca-b { animation-delay: -1.8s; }
+      .ob-scene-dot, .ob-scene-fish { opacity: 0; }
+      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 3.6s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.8s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -1.6s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -2.4s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(5) { animation-delay: -3s; }
+      .ob-av-scene.ob-swimming .ob-scene-fish { animation: ob-pass 7s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-fish-b { animation-duration: 9.5s; animation-delay: -3s; }
+      @keyframes ob-surface {
+        0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+        50% { transform: translateY(-2.4px) rotate(1.5deg); }
+      }
+      @keyframes ob-dive {
+        0% { transform: translate(-4px, -12px) rotate(-24deg); opacity: 0; }
+        14% { opacity: 1; }
+        76% { opacity: 1; }
+        100% { transform: translate(16px, 56px) rotate(-24deg); opacity: 0; }
+      }
+      @keyframes ob-rise {
+        0% { transform: translateY(12px); opacity: 0; }
+        22% { opacity: .6; }
+        100% { transform: translateY(-66px); opacity: 0; }
+      }
+      @keyframes ob-pass {
+        0% { transform: translateX(-14px); opacity: 0; }
+        15% { opacity: .45; }
+        85% { opacity: .45; }
+        100% { transform: translateX(112px); opacity: 0; }
+      }
+      .ob-look {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+        color: var(--dsw-alias-label-tertiary, #8b98ad);
+        font-size: 11px;
+      }
+      .ob-look .ob-range { margin: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .ob-av-scene .ob-scene-orca, .ob-av-scene .ob-scene-dot, .ob-av-scene .ob-scene-fish { animation: none !important; }
+      }
 
       .ob-av.ob-swimming { animation: ob-swim 1.9s ease-in-out infinite, ob-glow 1.9s ease-in-out infinite; }
       @keyframes ob-swim {

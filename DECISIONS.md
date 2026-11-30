@@ -10,7 +10,7 @@ Court refusé/pris pour ne pas revenir sur des choix déjà tranchés. À relire
 ## Pris
 
 - **Format** : plugin DSH (bundle `orcale`), pas une application séparée.
-- **Artwork** : deux dessins fournis par l'utilisateur (`art/orca-tail.png` queue hors de l'eau avec éclaboussures) et le portrait de tête d'origine (`art/orca-head.png`), recadrés par `art/assets.py` puis embarqués en base64 dans `client.js`. L'ancienne silhouette vectorielle PhyloPic a été abandonnée. L'orque en plein saut a été retiré : pour l'état « en cours », c'est la queue seule qui a été retenue.
+- **Artwork** : deux dessins fournis par l'utilisateur (`art/orca-tail.png` queue hors de l'eau avec éclaboussures) et le portrait de tête d'origine (`art/orca-head.png`), recadrés par `art/assets.py` puis embarqués en base64 dans `client.js` pour l'habillage « Portraits ». L'habillage « Plongée » est une orque vectorielle dessinée pour ce plugin. L'ancienne silhouette vectorielle PhyloPic a été abandonnée.
 - **Deux vues** : un résumé compact au clic, et une grande fenêtre via « Voir le détail › ».
 - **Deux modes** : `Barre` (pastille dans `conversation.composer.dock`) et `Flottant` (pastille déplaçable, via portail).
 - **Vocabulaire** : « requête » = un message de l'utilisateur + toute la réponse qui suit. Jamais « tour ».
@@ -28,6 +28,7 @@ Court refusé/pris pour ne pas revenir sur des choix déjà tranchés. À relire
 - **Mode discret** (orque seul, sans montant) : non.
 - **Application de bureau Windows** comme livrable principal : non, le plugin suffit.
 - **Plage du graphique** : trois pastilles (7 j / 24 h / 1 h) plutôt qu'un curseur ou un zoom, parce qu'un clic doit suffire. Le choix est mémorisé, et tout ce qui dépend du temps (courbe, dépense, rythme `$/h`) est recalculé sur la fenêtre — sans quoi le rythme d'une heure afficherait celui de la semaine.
+- **Habillage « Plongée » en vectoriel** : une orque dessinée en SVG dans le client, pas un bitmap. Elle reste nette à 20 px, pèse quelques kilo-octets, et ses parties (orque, bulles, poissons) s'animent en CSS sans librairie. Les identifiants de dégradé et de symbole sont suffixés par instance pour que deux avatars sur la page ne se marchent pas dessus. L'habillage « Portraits » (tête / queue) est conservé et se choisit dans le panneau.
 - **Détail par requête au niveau « requête au modèle »** : la requête utilisateur est l'unité ; les appels au modèle successifs sont additionnés.
 - **Attribution des baisses de solde** : au prorata du temps où chaque requête tournait pendant l'intervalle de lecture, plus une fenêtre de grâce de 3 min après la dernière réponse (DeepSeek débite après coup). Le « milieu de l'intervalle » de la version 1.0.0 laissait une requête courte sans prix ; c'est la cause du « — » qui restait dans « Dernière requête ».
 
