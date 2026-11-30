@@ -50,4 +50,4 @@ Le port de l'interface change à chaque lancement, donc le `localStorage` repart
 
 ## Artwork
 
-Deux dessins fournis par l'utilisateur (`art/orca-tail.png` queue hors de l'eau avec éclaboussures, `art/orca-head.png` portrait de tête). `art/assets.py` les recadre en `face-head.png` et `face-work.png` (160 px), embarqués en base64 dans le bundle client. L'icône du plugin est générée depuis la tête, la plus lisible en 32 px.
+Deux dessins fournis par l'utilisateur (`art/orca-tail.png` queue hors de l'eau avec éclaboussures, `art/orca-head.png` portrait de tête). `art/assets.py` les recadre en `face-head.png` et `face-work.png` (160 px), embarqués en base64 dans le bundle client. L'habillage « Plongée » réutilise la silhouette *Orcinus orca* d'Olesja Bogomaz (PhyloPic, CC0), recolorée en bleu DeepSeek dans un masque SVG. L'icône du plugin est générée depuis la tête, la plus lisible en 32 px.

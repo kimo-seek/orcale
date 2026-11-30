@@ -76,7 +76,7 @@ Design notes and rejected options live in [DECISIONS.md](DECISIONS.md); behaviou
 
 ## Credits
 
-The orca artwork was drawn for this project by its author. The Dive look is a flat vector orca drawn for the plugin; the plugin icon is generated from the drawn head.
+The orca artwork was drawn for this project by its author. The Dive look uses the *Orcinus orca* silhouette by **Olesja Bogomaz**, released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) on [PhyloPic](https://www.phylopic.org/), recoloured in DeepSeek blue with the pale belly and eye patch added. The plugin icon is generated from the drawn head.
 
 ## License
 

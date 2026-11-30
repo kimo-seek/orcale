@@ -25,32 +25,22 @@ window.__ModuleLoader__.load({
      */
     const SCENE_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <g id="orca-__ID__" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M114 30 C112 24 106 20 98 18 C88 16 78 16 66 16 L60 16 C56 5 50 1 46 2 C48 8 49 12 49 17 C38 20 28 23 21 27 C19 28 19 31 21 32 C29 36 42 39 56 39 C72 39 88 36 100 33 C107 31 112 30 114 30 Z"
-            fill="#4d6bfe" stroke="#4d6bfe" stroke-width="2.4"/>
-          <path d="M85 36 C82 43 76 47 69 49 C77 49 85 44 90 37 Z" fill="#3a55dd" stroke="#3a55dd" stroke-width="1.8"/>
-          <path d="M110 32 C102 36 90 38 76 38.5 C62 39 48 38 36 35 C46 37.5 60 39 74 38.5 C88 38 102 35 110 32 Z" fill="#eef3ff"/>
-          <ellipse cx="99" cy="23" rx="5.4" ry="2.5" fill="#eef3ff" transform="rotate(-10 99 23)"/>
-          <circle cx="102" cy="24" r="1.5" fill="#0b1220"/>
-        </g>
-        <path id="tail-__ID__" d="M23 29 C13 25 5 22 1 18 C5 24 5 32 1 39 C7 35 13 32 21 31 Z"
-          fill="#4d6bfe" stroke="#4d6bfe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <mask id="orca-__ID__" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <g transform="translate(13,28) scale(0.048)">
+            <g transform="translate(0,911) scale(0.1,-0.1)">
+              <path d="M7163 7525 c-63 -45 -57 -197 22 -518 72 -291 121 -634 145 -997 13 -205 14 -740 1 -1000 -13 -266 -37 -345 -128 -432 -63 -60 -192 -142 -288 -182 -49 -20 -353 -118 -675 -216 -819 -250 -1129 -356 -1536 -526 -871 -363 -1700 -853 -2341 -1385 -213 -176 -480 -446 -593 -599 -51 -69 -96 -129 -101 -134 -4 -4 -63 6 -131 24 -117 31 -134 33 -341 38 -311 6 -532 -20 -647 -76 -44 -21 -56 -33 -58 -53 -4 -32 19 -50 120 -98 83 -39 130 -91 152 -169 19 -70 31 -199 22 -237 -4 -15 -33 -55 -65 -89 -95 -100 -143 -165 -239 -322 -119 -194 -175 -261 -329 -389 -144 -120 -164 -142 -142 -156 39 -25 229 1 349 48 250 98 648 322 975 548 77 54 169 114 205 133 l64 36 216 7 c118 4 249 12 290 18 168 25 431 73 632 116 190 41 956 238 1163 300 366 110 848 204 1305 255 438 50 984 76 1350 67 412 -11 1715 -110 1753 -134 4 -2 375 -22 825 -43 780 -37 1229 -66 1244 -79 4 -3 -15 -76 -43 -161 -99 -306 -136 -507 -126 -675 8 -144 52 -227 148 -280 52 -29 59 -30 174 -29 111 0 128 3 228 37 123 41 424 184 536 254 161 100 368 286 545 488 122 140 241 304 365 506 l113 185 783 242 c431 134 899 274 1041 313 389 106 590 177 806 285 187 93 211 116 320 304 70 120 92 180 84 221 -15 75 -131 270 -266 449 -282 372 -568 566 -1070 728 -171 55 -243 74 -475 126 -246 55 -249 56 -1005 160 -1408 195 -1402 194 -1730 216 -173 11 -544 36 -825 55 l-510 35 -146 39 c-277 74 -438 166 -563 325 -63 79 -163 268 -231 436 -403 990 -878 1766 -1199 1959 -68 40 -139 51 -173 26z" fill="#fff"/>
+            </g>
+          </g>
+        </mask>
       </defs>
+      <g class="ob-scene-orca" mask="url(#orca-__ID__)">
+        <rect x="0" y="0" width="100" height="100" fill="#4d6bfe"/>
+        <ellipse cx="55" cy="68" rx="34" ry="8" fill="#eef3ff" transform="rotate(-5 55 68)"/>
+        <ellipse cx="84" cy="49" rx="5.4" ry="2.9" fill="#eef3ff" transform="rotate(-12 84 49)"/>
+        <circle cx="87" cy="49" r="1.15" fill="#0b1220"/>
+      </g>
       <g class="ob-scene-fish"><path d="M6 40 c3-1.5 6-1 7.4 0 -1.4 1-4.4 1.5-7.4 0 z M14 40 l3-2 v4 z" fill="#9db4ff"/></g>
       <g class="ob-scene-fish ob-scene-fish-b"><path d="M6 62 c3-1.5 6-1 7.4 0 -1.4 1-4.4 1.5-7.4 0 z M14 62 l3-2 v4 z" fill="#9db4ff"/></g>
-      <g class="ob-scene-orca">
-        <g transform="translate(9,24) scale(.7)">
-          <use href="#orca-__ID__"/>
-          <g class="ob-tail ob-tail-slow">
-            <animateTransform attributeName="transform" type="rotate" values="-6 20 30; 7 20 30; -6 20 30" dur="1.7s" repeatCount="indefinite"/>
-            <use href="#tail-__ID__"/>
-          </g>
-          <g class="ob-tail ob-tail-fast">
-            <animateTransform attributeName="transform" type="rotate" values="-12 20 30; 13 20 30; -12 20 30" dur="0.62s" repeatCount="indefinite"/>
-            <use href="#tail-__ID__"/>
-          </g>
-        </g>
-      </g>
       <g class="ob-scene-dots">
         <circle class="ob-scene-dot" cx="30" cy="82" r="1.6" fill="#9db4ff"/>
         <circle class="ob-scene-dot" cx="62" cy="90" r="1.1" fill="#9db4ff"/>
