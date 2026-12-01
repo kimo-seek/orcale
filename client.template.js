@@ -41,7 +41,7 @@ window.__ModuleLoader__.load({
         <circle cx="88" cy="47" r="1.15" fill="#0b1220"/>
         <path d="M62 39 C70 36 78 36 84 39 C76 38 68 38 62 39 Z" fill="#eef3ff" opacity=".8"/>
         </g>
-        <path class="ob-scene-fin" d="M38 49 C36 41 34 32 37 27 C38 24 41 23 44 25 C49 30 55 39 57 49 Z" fill="#4d6bfe"/>
+        <path class="ob-scene-fin" d="M34 56 C33 44 32 33 36 27 C38 23 42 22 45 25 C50 31 56 42 59 56 Z" fill="#4d6bfe"/>
       </g>
       <g class="ob-scene-fish">
         <path d="M0 0 C2.6-4.2 10.4-4.4 14.6 0 C10.4 4.4 2.6 4.2 0 0 Z M14.6 0 L20-3.6 L20 3.6 Z" fill="#b9c8f5"/>
@@ -1085,7 +1085,7 @@ window.__ModuleLoader__.load({
       // it decides; the session flag is only a fallback when the badge is not
       // rendered at all.
       const indicator = useRunningIndicator()
-      const swimming = useStableFlag(busy || indicator, 500)
+      const swimming = useStableFlag(busy || indicator, 10_000)
 
       // Restore persisted chat starts, recorded costs and balance history.
       const [restored, setRestored] = useState(false)
