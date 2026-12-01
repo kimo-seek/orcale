@@ -11,6 +11,7 @@ def data_uri(name):
 faces = {
     "/*__FACE_HEAD__*/": data_uri("face-head.png"),
     "/*__FACE_WORK__*/": data_uri("face-work.png"),
+    "/*__FACE_DIVE__*/": data_uri("orca-dive.png"),
 }
 
 # utf-8-sig drops a stray BOM left by an editor round-trip

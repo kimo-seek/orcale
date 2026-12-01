@@ -16,6 +16,8 @@ window.__ModuleLoader__.load({
     /** Two orca portraits, embedded so the client bundle stays self-contained. */
     const FACE_HEAD = /*__FACE_HEAD__*/
     const FACE_WORK = /*__FACE_WORK__*/
+    /** The diving orca: NOAA Fisheries illustration, public domain, tinted. */
+    const DIVE_IMG = /*__FACE_DIVE__*/
 
     /**
      * The "Dive" look is drawn in vector, not embedded as a bitmap: a flat orca
@@ -24,24 +26,15 @@ window.__ModuleLoader__.load({
      * two copies on the page never share a gradient or symbol id.
      */
     const SCENE_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <mask id="orca-__ID__" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-          <g transform="translate(10,25) scale(0.056)">
-            <g transform="translate(0,911) scale(0.1,-0.1)">
-              <path d="M7163 7525 c-63 -45 -57 -197 22 -518 72 -291 121 -634 145 -997 13 -205 14 -740 1 -1000 -13 -266 -37 -345 -128 -432 -63 -60 -192 -142 -288 -182 -49 -20 -353 -118 -675 -216 -819 -250 -1129 -356 -1536 -526 -871 -363 -1700 -853 -2341 -1385 -213 -176 -480 -446 -593 -599 -51 -69 -96 -129 -101 -134 -4 -4 -63 6 -131 24 -117 31 -134 33 -341 38 -311 6 -532 -20 -647 -76 -44 -21 -56 -33 -58 -53 -4 -32 19 -50 120 -98 83 -39 130 -91 152 -169 19 -70 31 -199 22 -237 -4 -15 -33 -55 -65 -89 -95 -100 -143 -165 -239 -322 -119 -194 -175 -261 -329 -389 -144 -120 -164 -142 -142 -156 39 -25 229 1 349 48 250 98 648 322 975 548 77 54 169 114 205 133 l64 36 216 7 c118 4 249 12 290 18 168 25 431 73 632 116 190 41 956 238 1163 300 366 110 848 204 1305 255 438 50 984 76 1350 67 412 -11 1715 -110 1753 -134 4 -2 375 -22 825 -43 780 -37 1229 -66 1244 -79 4 -3 -15 -76 -43 -161 -99 -306 -136 -507 -126 -675 8 -144 52 -227 148 -280 52 -29 59 -30 174 -29 111 0 128 3 228 37 123 41 424 184 536 254 161 100 368 286 545 488 122 140 241 304 365 506 l113 185 783 242 c431 134 899 274 1041 313 389 106 590 177 806 285 187 93 211 116 320 304 70 120 92 180 84 221 -15 75 -131 270 -266 449 -282 372 -568 566 -1070 728 -171 55 -243 74 -475 126 -246 55 -249 56 -1005 160 -1408 195 -1402 194 -1730 216 -173 11 -544 36 -825 55 l-510 35 -146 39 c-277 74 -438 166 -563 325 -63 79 -163 268 -231 436 -403 990 -878 1766 -1199 1959 -68 40 -139 51 -173 26z" fill="#fff"/>
-            </g>
-          </g>
-        </mask>
-      </defs>
       <g class="ob-scene-orca">
-        <g mask="url(#orca-__ID__)">
-        <rect x="0" y="0" width="100" height="100" fill="#4d6bfe"/>
-        <ellipse cx="55" cy="70" rx="35" ry="7.4" fill="#eef3ff" transform="rotate(-5 55 68)"/>
-        <ellipse cx="85" cy="47" rx="5.2" ry="2.8" fill="#eef3ff" transform="rotate(-12 84 49)"/>
-        <circle cx="88" cy="47" r="1.15" fill="#0b1220"/>
-        <path d="M62 39 C70 36 78 36 84 39 C76 38 68 38 62 39 Z" fill="#eef3ff" opacity=".8"/>
-        </g>
-        <path class="ob-scene-fin" d="M34 56 C33 44 32 33 36 27 C38 23 42 22 45 25 C50 31 56 42 59 56 Z" fill="#4d6bfe"/>
+        <image href="__IMG__" x="6" y="27" width="88" height="43" preserveAspectRatio="xMidYMid meet"/>
+      </g>
+      <g class="ob-scene-trails">
+        <path class="ob-scene-trail" d="M18 92 L26 74" stroke="#9db4ff" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+        <path class="ob-scene-trail" d="M34 96 L44 72" stroke="#9db4ff" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <path class="ob-scene-trail" d="M52 98 L64 76" stroke="#9db4ff" stroke-width="1" stroke-linecap="round" fill="none"/>
+        <path class="ob-scene-trail ob-scene-trail-b" d="M10 78 L18 62" stroke="#9db4ff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path class="ob-scene-trail ob-scene-trail-b" d="M66 96 L76 78" stroke="#9db4ff" stroke-width="1.3" stroke-linecap="round" fill="none"/>
       </g>
       <g class="ob-scene-fish">
         <path d="M0 0 C2.6-4.2 10.4-4.4 14.6 0 C10.4 4.4 2.6 4.2 0 0 Z M14.6 0 L20-3.6 L20 3.6 Z" fill="#b9c8f5"/>
@@ -52,18 +45,22 @@ window.__ModuleLoader__.load({
         <circle cx="3.6" cy="-0.9" r="0.65" fill="#0b1220"/>
       </g>
       <g class="ob-scene-dots">
-        <circle class="ob-scene-dot" cx="26" cy="80" r="2.8" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="40" cy="88" r="2" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="20" cy="92" r="3.2" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="52" cy="94" r="2.4" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="34" cy="72" r="1.8" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="22" cy="88" r="3" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="34" cy="96" r="2.2" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="14" cy="72" r="2.6" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="44" cy="92" r="1.8" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="28" cy="70" r="1.6" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="56" cy="96" r="2.4" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="8" cy="90" r="2" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="38" cy="78" r="1.4" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="64" cy="88" r="1.7" fill="#cfe0ff"/>
       </g>
     </svg>`
 
     let sceneSeq = 0
     function sceneMarkup() {
       sceneSeq += 1
-      return SCENE_SVG.split('__ID__').join(`s${sceneSeq}`)
+      return SCENE_SVG.split('__ID__').join(`s${sceneSeq}`).split('__IMG__').join(DIVE_IMG)
     }
 
     const SLOT = 'conversation.composer.dock'
@@ -1440,30 +1437,43 @@ window.__ModuleLoader__.load({
       .ob-scene svg { width: 100%; height: 100%; display: block; }
       .ob-scene-orca { transform-box: view-box; transform-origin: 50% 50%; }
       .ob-av-scene:not(.ob-swimming) .ob-scene-orca { animation: ob-surface 6s ease-in-out infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 5.6s linear infinite; }
-      .ob-scene-dot, .ob-scene-fish { opacity: 0; }
-      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 3.2s linear infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.6s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -1.2s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -1.9s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(5) { animation-delay: -2.6s; }
+      .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 2.4s ease-in-out infinite; }
+      .ob-scene-dot, .ob-scene-fish, .ob-scene-trail { opacity: 0; }
+      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 1.15s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.2s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -.4s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -.55s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(5) { animation-delay: -.7s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(6) { animation-delay: -.85s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(7) { animation-delay: -1s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(8) { animation-delay: -.35s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(9) { animation-delay: -.6s; }
+      .ob-av-scene.ob-swimming .ob-scene-trail { animation: ob-streak .85s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(2) { animation-delay: -.2s; }
+      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(3) { animation-delay: -.45s; }
+      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(4) { animation-delay: -.6s; }
+      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(5) { animation-delay: -.3s; }
       .ob-av-scene .ob-scene-fish { animation: ob-pass 9s linear infinite; }
       .ob-av-scene .ob-scene-fish-b { animation-duration: 13s; animation-delay: -4s; }
       @keyframes ob-surface {
-        0%, 100% { transform: translate(3px, 0) rotate(-8.8deg) scaleX(-1); }
-        50% { transform: translate(-3px, -1.2px) rotate(-10deg) scaleX(-1); }
+        0%, 100% { transform: translate(3px, 0) rotate(-2deg); }
+        50% { transform: translate(-3px, -1.2px) rotate(-4deg); }
       }
-      /* the dive: down and to the left, fading out at the end of the run */
+      /* camera follows: the orca stays in frame, nose down to the left */
       @keyframes ob-dive {
-        0%, 100% { transform: translate(1px, -2px) rotate(-20deg) scaleX(-1); }
-        50% { transform: translate(-2px, 2px) rotate(-24deg) scaleX(-1); }
+        0%, 100% { transform: translate(1px, -2px) rotate(-16deg); }
+        50% { transform: translate(-2px, 2px) rotate(-21deg); }
       }
-      /* bubbles climb against the dive: up and to the right */
+      /* bubbles and streaks climb against the dive, up and to the right */
       @keyframes ob-rise {
-        0% { transform: translate(-9px, 20px); opacity: 0; }
-        20% { opacity: .85; }
-        75% { opacity: .85; }
-        100% { transform: translate(22px, -34px); opacity: 0; }
+        0% { transform: translate(-6px, 14px); opacity: 0; }
+        18% { opacity: .95; }
+        100% { transform: translate(20px, -30px); opacity: 0; }
+      }
+      @keyframes ob-streak {
+        0% { transform: translate(-4px, 10px); opacity: 0; }
+        25% { opacity: .55; }
+        100% { transform: translate(16px, -26px); opacity: 0; }
       }
       @keyframes ob-pass {
         0% { transform: translate(-20px, 0); opacity: 0; }
