@@ -26,10 +26,29 @@ window.__ModuleLoader__.load({
      * two copies on the page never share a gradient or symbol id.
      */
     const SCENE_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <clipPath id="slice0-__ID__"><rect x="6.0" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice1-__ID__"><rect x="14.8" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice2-__ID__"><rect x="23.6" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice3-__ID__"><rect x="32.4" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice4-__ID__"><rect x="41.2" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice5-__ID__"><rect x="50.0" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice6-__ID__"><rect x="58.8" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice7-__ID__"><rect x="67.6" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice8-__ID__"><rect x="76.4" y="18" width="8.8" height="60"/></clipPath>
+        <clipPath id="slice9-__ID__"><rect x="85.2" y="18" width="8.8" height="60"/></clipPath>
+      </defs>
       <g class="ob-scene-orca">
-        <g class="ob-scene-sway">
-          <image href="__IMG__" x="6" y="27" width="88" height="43" preserveAspectRatio="xMidYMid meet"/>
-        </g>
+          <g class="ob-scene-band" style="--a:2.6;animation-delay:0.0s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice0-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:2.76;animation-delay:0.095s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice1-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:2.92;animation-delay:0.19s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice2-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.08;animation-delay:0.285s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice3-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.56;animation-delay:0.38s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice4-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.4;animation-delay:0.475s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice5-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.56;animation-delay:0.57s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice6-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.72;animation-delay:0.665s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice7-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.88;animation-delay:0.76s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice8-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:4.04;animation-delay:0.855s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice9-__ID__)"/></g>
       </g>
       <g class="ob-scene-trails">
         <path class="ob-scene-trail" d="M8.5 60.0 L119.0 24.1" stroke="#9db4ff" stroke-width="1.12" stroke-linecap="round" fill="none" style="animation-delay:-0.00s"/>
@@ -1454,13 +1473,12 @@ window.__ModuleLoader__.load({
       .ob-scene-orca { transform-box: view-box; transform-origin: 50% 50%; }
       .ob-av-scene:not(.ob-swimming) .ob-scene-orca { animation: ob-surface 6s ease-in-out infinite; }
       .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 2.4s ease-in-out infinite; }
-      .ob-scene-sway { transform-box: view-box; transform-origin: 50% 50%; animation: ob-sway 1.9s ease-in-out infinite; }
-      @keyframes ob-sway {
-        0% { transform: translateY(-3.4px) rotate(-2.6deg); }
-        25% { transform: translateY(-1.2px) rotate(-0.9deg); }
-        50% { transform: translateY(3.4px) rotate(2.6deg); }
-        75% { transform: translateY(1.2px) rotate(0.9deg); }
-        100% { transform: translateY(-3.4px) rotate(-2.6deg); }
+      /* the wave starts at the nose and travels down the body: each band runs
+         the same sine, a little later and with a wider swing than the last */
+      .ob-scene-band { animation: ob-wave 1.9s ease-in-out infinite; }
+      @keyframes ob-wave {
+        0%, 100% { transform: translateY(calc(var(--a) * -1px)); }
+        50% { transform: translateY(calc(var(--a) * 1px)); }
       }
       .ob-scene-dot, .ob-scene-fish, .ob-scene-trail { opacity: 0; }
       .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise .5s linear infinite; }

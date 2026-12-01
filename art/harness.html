@@ -20,7 +20,7 @@
     const frozen = new URLSearchParams(location.search).get('t')
     if (frozen !== null) {
       const style = document.createElement('style')
-      style.textContent = `.ob-scene-orca, .ob-scene-sway, .ob-scene-dot, .ob-scene-trail, .ob-scene-fish { animation-play-state: paused !important; animation-delay: -${frozen}s !important; }`
+      style.textContent = `.ob-scene-orca, .ob-scene-band, .ob-scene-dot, .ob-scene-trail, .ob-scene-fish { animation-play-state: paused !important; animation-delay: -${frozen}s !important; }`
       document.head.appendChild(style)
     }
     if (location.search.includes('shot')) {
