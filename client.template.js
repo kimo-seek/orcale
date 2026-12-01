@@ -26,27 +26,34 @@ window.__ModuleLoader__.load({
     const SCENE_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <mask id="orca-__ID__" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-          <g transform="translate(6,29) scale(0.054)">
+          <g transform="translate(10,25) scale(0.056)">
             <g transform="translate(0,911) scale(0.1,-0.1)">
-              <path d="M6592 9089 c-163 -81 -299 -477 -577 -1674 -47 -203 -110 -464 -140 -580 -208 -813 -442 -1273 -754 -1484 -141 -96 -242 -134 -887 -336 -870 -273 -1577 -533 -2659 -978 -809 -333 -1022 -460 -1271 -754 -54 -65 -133 -154 -175 -199 -85 -91 -117 -147 -126 -222 -5 -43 -1 -60 21 -105 34 -71 91 -110 224 -157 l105 -37 -74 -17 c-128 -30 -167 -46 -194 -77 -14 -17 -25 -41 -25 -53 0 -68 120 -165 335 -271 295 -146 511 -209 1580 -460 528 -124 767 -185 850 -216 87 -32 146 -98 319 -354 303 -447 435 -597 659 -748 269 -181 708 -322 1042 -334 203 -7 325 26 409 113 65 67 81 114 80 244 0 96 -5 130 -28 205 -71 237 -239 492 -473 719 l-66 64 74 6 c41 3 252 8 469 10 631 8 1238 63 2005 182 663 102 1037 186 1535 345 367 116 409 128 514 150 292 59 428 49 1001 -78 719 -158 916 -230 1587 -581 605 -317 791 -395 1398 -593 631 -205 763 -260 1385 -571 522 -262 551 -273 600 -223 60 59 19 110 -181 224 -71 41 -153 89 -181 108 -52 34 -53 36 -47 73 14 89 -34 144 -283 325 -364 265 -409 314 -489 535 -261 723 -1167 1698 -2244 2417 -312 208 -660 410 -1105 640 -832 431 -1443 679 -2295 932 -113 33 -329 97 -480 141 -320 95 -465 149 -503 188 -56 58 -146 295 -215 567 -23 88 -71 308 -107 490 -72 363 -81 397 -166 662 -87 272 -103 366 -104 603 0 107 4 267 9 355 10 176 -1 328 -35 498 -27 133 -52 196 -101 252 -68 77 -135 94 -216 54z" fill="#fff"/>
+              <path d="M7163 7525 c-63 -45 -57 -197 22 -518 72 -291 121 -634 145 -997 13 -205 14 -740 1 -1000 -13 -266 -37 -345 -128 -432 -63 -60 -192 -142 -288 -182 -49 -20 -353 -118 -675 -216 -819 -250 -1129 -356 -1536 -526 -871 -363 -1700 -853 -2341 -1385 -213 -176 -480 -446 -593 -599 -51 -69 -96 -129 -101 -134 -4 -4 -63 6 -131 24 -117 31 -134 33 -341 38 -311 6 -532 -20 -647 -76 -44 -21 -56 -33 -58 -53 -4 -32 19 -50 120 -98 83 -39 130 -91 152 -169 19 -70 31 -199 22 -237 -4 -15 -33 -55 -65 -89 -95 -100 -143 -165 -239 -322 -119 -194 -175 -261 -329 -389 -144 -120 -164 -142 -142 -156 39 -25 229 1 349 48 250 98 648 322 975 548 77 54 169 114 205 133 l64 36 216 7 c118 4 249 12 290 18 168 25 431 73 632 116 190 41 956 238 1163 300 366 110 848 204 1305 255 438 50 984 76 1350 67 412 -11 1715 -110 1753 -134 4 -2 375 -22 825 -43 780 -37 1229 -66 1244 -79 4 -3 -15 -76 -43 -161 -99 -306 -136 -507 -126 -675 8 -144 52 -227 148 -280 52 -29 59 -30 174 -29 111 0 128 3 228 37 123 41 424 184 536 254 161 100 368 286 545 488 122 140 241 304 365 506 l113 185 783 242 c431 134 899 274 1041 313 389 106 590 177 806 285 187 93 211 116 320 304 70 120 92 180 84 221 -15 75 -131 270 -266 449 -282 372 -568 566 -1070 728 -171 55 -243 74 -475 126 -246 55 -249 56 -1005 160 -1408 195 -1402 194 -1730 216 -173 11 -544 36 -825 55 l-510 35 -146 39 c-277 74 -438 166 -563 325 -63 79 -163 268 -231 436 -403 990 -878 1766 -1199 1959 -68 40 -139 51 -173 26z" fill="#fff"/>
             </g>
           </g>
         </mask>
       </defs>
       <g class="ob-scene-orca" mask="url(#orca-__ID__)">
         <rect x="0" y="0" width="100" height="100" fill="#4d6bfe"/>
-        <ellipse cx="52" cy="69" rx="32" ry="6.5" fill="#eef3ff" transform="rotate(6 52 69)"/>
-        <ellipse cx="19" cy="60" rx="4.4" ry="2.3" fill="#eef3ff" transform="rotate(10 19 60)"/>
-        <circle cx="16" cy="60" r="1" fill="#0b1220"/>
+        <ellipse cx="55" cy="70" rx="35" ry="7.4" fill="#eef3ff" transform="rotate(-5 55 68)"/>
+        <ellipse cx="85" cy="47" rx="5.2" ry="2.8" fill="#eef3ff" transform="rotate(-12 84 49)"/>
+        <circle cx="88" cy="47" r="1.15" fill="#0b1220"/>
+        <path d="M62 39 C70 36 78 36 84 39 C76 38 68 38 62 39 Z" fill="#eef3ff" opacity=".8"/>
       </g>
-      <g class="ob-scene-fish"><path d="M6 40 c3-1.5 6-1 7.4 0 -1.4 1-4.4 1.5-7.4 0 z M14 40 l3-2 v4 z" fill="#9db4ff"/></g>
-      <g class="ob-scene-fish ob-scene-fish-b"><path d="M6 62 c3-1.5 6-1 7.4 0 -1.4 1-4.4 1.5-7.4 0 z M14 62 l3-2 v4 z" fill="#9db4ff"/></g>
+      <g class="ob-scene-fish">
+        <path d="M0 0 C2.6-4.2 10.4-4.4 14.6 0 C10.4 4.4 2.6 4.2 0 0 Z M14.6 0 L20-3.6 L20 3.6 Z" fill="#b9c8f5"/>
+        <circle cx="3.6" cy="-0.9" r="0.65" fill="#0b1220"/>
+      </g>
+      <g class="ob-scene-fish ob-scene-fish-b">
+        <path d="M0 0 C2.6-4.2 10.4-4.4 14.6 0 C10.4 4.4 2.6 4.2 0 0 Z M14.6 0 L20-3.6 L20 3.6 Z" fill="#b9c8f5"/>
+        <circle cx="3.6" cy="-0.9" r="0.65" fill="#0b1220"/>
+      </g>
       <g class="ob-scene-dots">
-        <circle class="ob-scene-dot" cx="26" cy="78" r="1.6" fill="#9db4ff"/>
-        <circle class="ob-scene-dot" cx="40" cy="88" r="1.1" fill="#9db4ff"/>
-        <circle class="ob-scene-dot" cx="20" cy="92" r="1.9" fill="#9db4ff"/>
-        <circle class="ob-scene-dot" cx="52" cy="94" r="1.3" fill="#9db4ff"/>
-        <circle class="ob-scene-dot" cx="34" cy="70" r="1" fill="#9db4ff"/>
+        <circle class="ob-scene-dot" cx="26" cy="80" r="2.8" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="40" cy="88" r="2" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="20" cy="92" r="3.2" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="52" cy="94" r="2.4" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="34" cy="72" r="1.8" fill="#cfe0ff"/>
       </g>
     </svg>`
 
@@ -1423,46 +1430,45 @@ window.__ModuleLoader__.load({
       .ob-tone-danger { box-shadow: 0 0 0 1px rgba(232,96,108,.75), 0 0 10px rgba(232,96,108,.35); }
 
       /* Dive look: the CC0 orca silhouette in DeepSeek blue, no background of
-         its own. At the surface it cruises; while a reply runs it noses down
-         towards the bottom left and the bubbles climb the other way. */
+         its own. The artwork faces right, so the group is mirrored to swim
+         left; the extra -5.4deg cancels the tilt baked into the drawing, which
+         makes the resting pose genuinely horizontal. */
       .ob-scene { position: absolute; inset: 0; display: block; }
       .ob-scene svg { width: 100%; height: 100%; display: block; }
       .ob-scene-orca { transform-box: view-box; transform-origin: 50% 50%; }
-      .ob-av-scene:not(.ob-swimming) .ob-scene-orca { animation: ob-surface 4.2s ease-in-out infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 3.4s ease-in-out infinite; }
-      .ob-tail-fast { display: none; }
-      .ob-av-scene:not(.ob-swimming) .ob-tail-slow { display: inline; }
-      .ob-av-scene:not(.ob-swimming) .ob-tail-fast { display: none; }
-      .ob-av-scene.ob-swimming .ob-tail-slow { display: none; }
-      .ob-av-scene.ob-swimming .ob-tail-fast { display: inline; }
+      .ob-av-scene:not(.ob-swimming) .ob-scene-orca { animation: ob-surface 6s ease-in-out infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 5.6s linear infinite; }
       .ob-scene-dot, .ob-scene-fish { opacity: 0; }
-      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 3.4s linear infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.7s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -1.5s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -2.2s; }
-      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(5) { animation-delay: -2.9s; }
-      .ob-av-scene.ob-swimming .ob-scene-fish { animation: ob-pass 6.5s linear infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-fish-b { animation-duration: 9s; animation-delay: -2.6s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 3.2s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.6s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -1.2s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -1.9s; }
+      .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(5) { animation-delay: -2.6s; }
+      .ob-av-scene .ob-scene-fish { animation: ob-pass 9s linear infinite; }
+      .ob-av-scene .ob-scene-fish-b { animation-duration: 13s; animation-delay: -4s; }
       @keyframes ob-surface {
-        0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-        50% { transform: translateY(-2.6px) rotate(1.5deg); }
+        0%, 100% { transform: translate(3px, 0) rotate(-8.8deg) scaleX(-1); }
+        50% { transform: translate(-3px, -1.2px) rotate(-10deg) scaleX(-1); }
       }
-      /* nose down: positive rotation on a shape that faces right */
+      /* the dive: down and to the left, fading out at the end of the run */
       @keyframes ob-dive {
-        0%, 100% { transform: translate(1px, -3px) rotate(-17deg); }
-        50% { transform: translate(-2px, 4px) rotate(-21deg); }
+        0% { transform: translate(14px, -16px) rotate(-18deg) scaleX(-1); opacity: 0; }
+        12% { opacity: 1; }
+        94% { opacity: 1; }
+        100% { transform: translate(-20px, 28px) rotate(-30deg) scaleX(-1); opacity: 0; }
       }
-      /* the bubbles climb against the dive: up and to the right */
+      /* bubbles climb against the dive: up and to the right */
       @keyframes ob-rise {
-        0% { transform: translate(-6px, 16px); opacity: 0; }
-        22% { opacity: .75; }
-        100% { transform: translate(26px, -70px); opacity: 0; }
+        0% { transform: translate(-9px, 20px); opacity: 0; }
+        20% { opacity: .85; }
+        75% { opacity: .85; }
+        100% { transform: translate(22px, -34px); opacity: 0; }
       }
       @keyframes ob-pass {
-        0% { transform: translateX(-16px); opacity: 0; }
-        18% { opacity: .5; }
-        82% { opacity: .5; }
-        100% { transform: translateX(110px); opacity: 0; }
+        0% { transform: translate(-20px, 0); opacity: 0; }
+        12% { opacity: .55; }
+        88% { opacity: .55; }
+        100% { transform: translate(104px, -6px); opacity: 0; }
       }
       .ob-look {
         display: flex;
