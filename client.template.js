@@ -27,7 +27,9 @@ window.__ModuleLoader__.load({
      */
     const SCENE_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <g class="ob-scene-orca">
-        <image href="__IMG__" x="6" y="27" width="88" height="43" preserveAspectRatio="xMidYMid meet"/>
+        <g class="ob-scene-sway">
+          <image href="__IMG__" x="6" y="27" width="88" height="43" preserveAspectRatio="xMidYMid meet"/>
+        </g>
       </g>
       <g class="ob-scene-trails">
         <path class="ob-scene-trail" d="M8.5 60.0 L119.0 24.1" stroke="#9db4ff" stroke-width="1.12" stroke-linecap="round" fill="none" style="animation-delay:-0.00s"/>
@@ -1452,8 +1454,16 @@ window.__ModuleLoader__.load({
       .ob-scene-orca { transform-box: view-box; transform-origin: 50% 50%; }
       .ob-av-scene:not(.ob-swimming) .ob-scene-orca { animation: ob-surface 6s ease-in-out infinite; }
       .ob-av-scene.ob-swimming .ob-scene-orca { animation: ob-dive 2.4s ease-in-out infinite; }
+      .ob-scene-sway { transform-box: view-box; transform-origin: 50% 50%; animation: ob-sway 1.9s ease-in-out infinite; }
+      @keyframes ob-sway {
+        0% { transform: translateY(-3.4px) rotate(-2.6deg); }
+        25% { transform: translateY(-1.2px) rotate(-0.9deg); }
+        50% { transform: translateY(3.4px) rotate(2.6deg); }
+        75% { transform: translateY(1.2px) rotate(0.9deg); }
+        100% { transform: translateY(-3.4px) rotate(-2.6deg); }
+      }
       .ob-scene-dot, .ob-scene-fish, .ob-scene-trail { opacity: 0; }
-      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise 1.15s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise .5s linear infinite; }
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(2) { animation-delay: -.2s; }
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(3) { animation-delay: -.4s; }
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(4) { animation-delay: -.55s; }
@@ -1462,7 +1472,7 @@ window.__ModuleLoader__.load({
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(7) { animation-delay: -1s; }
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(8) { animation-delay: -.35s; }
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(9) { animation-delay: -.6s; }
-      .ob-av-scene.ob-swimming .ob-scene-trail { animation: ob-streak .85s linear infinite; }
+      .ob-av-scene.ob-swimming .ob-scene-trail { animation: ob-streak .42s linear infinite; }
       .ob-av-scene .ob-scene-fish { animation: ob-pass 9s linear infinite; }
       .ob-av-scene .ob-scene-fish-b { animation-duration: 13s; animation-delay: -4s; }
       @keyframes ob-surface {
