@@ -1442,8 +1442,8 @@ window.__ModuleLoader__.load({
       .ob-scene-orca image { transform-box: view-box; transform-origin: 50% 50%;
         animation: ob-swave 1.9s ease-in-out infinite; }
       @keyframes ob-swave {
-        0%, 100% { transform: translateY(-2px) skewX(-3.5deg); }
-        50% { transform: translateY(2px) skewX(3.5deg); }
+        0%, 100% { transform: translateY(-4.5px) skewX(-6.5deg); }
+        50% { transform: translateY(4.5px) skewX(6.5deg); }
       }
       .ob-scene-dot, .ob-scene-fish, .ob-scene-trail { opacity: 0; }
       .ob-av-scene.ob-swimming .ob-scene-dot { animation: ob-rise .5s linear infinite; }
