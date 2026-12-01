@@ -30,11 +30,14 @@ window.__ModuleLoader__.load({
         <image href="__IMG__" x="6" y="27" width="88" height="43" preserveAspectRatio="xMidYMid meet"/>
       </g>
       <g class="ob-scene-trails">
-        <path class="ob-scene-trail" d="M18 92 L26 74" stroke="#9db4ff" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        <path class="ob-scene-trail" d="M34 96 L44 72" stroke="#9db4ff" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-        <path class="ob-scene-trail" d="M52 98 L64 76" stroke="#9db4ff" stroke-width="1" stroke-linecap="round" fill="none"/>
-        <path class="ob-scene-trail ob-scene-trail-b" d="M10 78 L18 62" stroke="#9db4ff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-        <path class="ob-scene-trail ob-scene-trail-b" d="M66 96 L76 78" stroke="#9db4ff" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <path class="ob-scene-trail" d="M8.5 60.0 L119.0 24.1" stroke="#9db4ff" stroke-width="1.12" stroke-linecap="round" fill="none" style="animation-delay:-0.00s"/>
+        <path class="ob-scene-trail" d="M13.2 62.7 L88.5 38.2" stroke="#9db4ff" stroke-width="1.16" stroke-linecap="round" fill="none" style="animation-delay:-0.11s"/>
+        <path class="ob-scene-trail" d="M23.5 83.3 L94.5 60.2" stroke="#9db4ff" stroke-width="0.97" stroke-linecap="round" fill="none" style="animation-delay:-0.22s"/>
+        <path class="ob-scene-trail" d="M-22.3 85.0 L77.3 52.6" stroke="#9db4ff" stroke-width="0.74" stroke-linecap="round" fill="none" style="animation-delay:-0.33s"/>
+        <path class="ob-scene-trail" d="M53.5 100.5 L151.2 68.8" stroke="#9db4ff" stroke-width="1.25" stroke-linecap="round" fill="none" style="animation-delay:-0.44s"/>
+        <path class="ob-scene-trail" d="M-16.6 5.5 L75.1 -24.3" stroke="#9db4ff" stroke-width="0.75" stroke-linecap="round" fill="none" style="animation-delay:-0.55s"/>
+        <path class="ob-scene-trail" d="M-13.8 28.2 L54.2 6.1" stroke="#9db4ff" stroke-width="1.12" stroke-linecap="round" fill="none" style="animation-delay:-0.66s"/>
+        <path class="ob-scene-trail" d="M7.4 88.2 L98.7 58.5" stroke="#9db4ff" stroke-width="1.28" stroke-linecap="round" fill="none" style="animation-delay:-0.77s"/>
       </g>
       <g class="ob-scene-fish">
         <path d="M0 0 C2.6-4.2 10.4-4.4 14.6 0 C10.4 4.4 2.6 4.2 0 0 Z M14.6 0 L20-3.6 L20 3.6 Z" fill="#b9c8f5"/>
@@ -45,15 +48,26 @@ window.__ModuleLoader__.load({
         <circle cx="3.6" cy="-0.9" r="0.65" fill="#0b1220"/>
       </g>
       <g class="ob-scene-dots">
-        <circle class="ob-scene-dot" cx="22" cy="88" r="3" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="34" cy="96" r="2.2" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="14" cy="72" r="2.6" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="44" cy="92" r="1.8" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="28" cy="70" r="1.6" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="56" cy="96" r="2.4" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="8" cy="90" r="2" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="38" cy="78" r="1.4" fill="#cfe0ff"/>
-        <circle class="ob-scene-dot" cx="64" cy="88" r="1.7" fill="#cfe0ff"/>
+        <circle class="ob-scene-dot" cx="32.5" cy="53.5" r="2.5" fill="#cfe0ff" style="animation-delay:-0.00s"/>
+        <circle class="ob-scene-dot" cx="51.2" cy="64.3" r="1.2" fill="#cfe0ff" style="animation-delay:-0.08s"/>
+        <circle class="ob-scene-dot" cx="7.3" cy="67.7" r="1.2" fill="#cfe0ff" style="animation-delay:-0.11s"/>
+        <circle class="ob-scene-dot" cx="41.4" cy="87.3" r="1.4" fill="#cfe0ff" style="animation-delay:-0.18s"/>
+        <circle class="ob-scene-dot" cx="59.2" cy="93.4" r="2.3" fill="#cfe0ff" style="animation-delay:-0.24s"/>
+        <circle class="ob-scene-dot" cx="89.9" cy="48.3" r="2.9" fill="#cfe0ff" style="animation-delay:-0.29s"/>
+        <circle class="ob-scene-dot" cx="16.7" cy="51.9" r="1.7" fill="#cfe0ff" style="animation-delay:-0.37s"/>
+        <circle class="ob-scene-dot" cx="19.9" cy="75.1" r="2.4" fill="#cfe0ff" style="animation-delay:-0.40s"/>
+        <circle class="ob-scene-dot" cx="52.2" cy="49.1" r="1.2" fill="#cfe0ff" style="animation-delay:-0.45s"/>
+        <circle class="ob-scene-dot" cx="63.9" cy="67.4" r="1.8" fill="#cfe0ff" style="animation-delay:-0.52s"/>
+        <circle class="ob-scene-dot" cx="43.9" cy="61.0" r="2.8" fill="#cfe0ff" style="animation-delay:-0.58s"/>
+        <circle class="ob-scene-dot" cx="25.5" cy="74.7" r="2.2" fill="#cfe0ff" style="animation-delay:-0.65s"/>
+        <circle class="ob-scene-dot" cx="68.2" cy="60.4" r="3.2" fill="#cfe0ff" style="animation-delay:-0.67s"/>
+        <circle class="ob-scene-dot" cx="40.8" cy="83.9" r="1.4" fill="#cfe0ff" style="animation-delay:-0.74s"/>
+        <circle class="ob-scene-dot" cx="7.5" cy="79.4" r="2.7" fill="#cfe0ff" style="animation-delay:-0.80s"/>
+        <circle class="ob-scene-dot" cx="81.0" cy="61.7" r="2.6" fill="#cfe0ff" style="animation-delay:-0.85s"/>
+        <circle class="ob-scene-dot" cx="55.0" cy="68.8" r="2.9" fill="#cfe0ff" style="animation-delay:-0.93s"/>
+        <circle class="ob-scene-dot" cx="45.7" cy="79.2" r="1.2" fill="#cfe0ff" style="animation-delay:-0.97s"/>
+        <circle class="ob-scene-dot" cx="60.9" cy="95.7" r="2.8" fill="#cfe0ff" style="animation-delay:-1.00s"/>
+        <circle class="ob-scene-dot" cx="37.9" cy="79.4" r="1.1" fill="#cfe0ff" style="animation-delay:-1.07s"/>
       </g>
     </svg>`
 
@@ -1449,10 +1463,6 @@ window.__ModuleLoader__.load({
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(8) { animation-delay: -.35s; }
       .ob-av-scene.ob-swimming .ob-scene-dot:nth-of-type(9) { animation-delay: -.6s; }
       .ob-av-scene.ob-swimming .ob-scene-trail { animation: ob-streak .85s linear infinite; }
-      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(2) { animation-delay: -.2s; }
-      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(3) { animation-delay: -.45s; }
-      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(4) { animation-delay: -.6s; }
-      .ob-av-scene.ob-swimming .ob-scene-trail:nth-of-type(5) { animation-delay: -.3s; }
       .ob-av-scene .ob-scene-fish { animation: ob-pass 9s linear infinite; }
       .ob-av-scene .ob-scene-fish-b { animation-duration: 13s; animation-delay: -4s; }
       @keyframes ob-surface {
@@ -1465,15 +1475,18 @@ window.__ModuleLoader__.load({
         50% { transform: translate(-2px, 2px) rotate(-21deg); }
       }
       /* bubbles and streaks climb against the dive, up and to the right */
+      /* bubbles and streaks follow the body axis: 18 degrees up to the right */
       @keyframes ob-rise {
-        0% { transform: translate(-6px, 14px); opacity: 0; }
-        18% { opacity: .95; }
-        100% { transform: translate(20px, -30px); opacity: 0; }
+        0% { transform: translate(-12px, 3.9px); opacity: 0; }
+        16% { opacity: .95; }
+        80% { opacity: .95; }
+        100% { transform: translate(38px, -12.3px); opacity: 0; }
       }
       @keyframes ob-streak {
-        0% { transform: translate(-4px, 10px); opacity: 0; }
-        25% { opacity: .55; }
-        100% { transform: translate(16px, -26px); opacity: 0; }
+        0% { transform: translate(-46px, 15px); opacity: 0; }
+        22% { opacity: .5; }
+        78% { opacity: .5; }
+        100% { transform: translate(46px, -15px); opacity: 0; }
       }
       @keyframes ob-pass {
         0% { transform: translate(-20px, 0); opacity: 0; }
