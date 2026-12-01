@@ -40,15 +40,15 @@ window.__ModuleLoader__.load({
       </defs>
       <g class="ob-scene-orca">
           <g class="ob-scene-band" style="--a:2.6;animation-delay:0.0s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice0-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:2.76;animation-delay:0.095s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice1-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:2.92;animation-delay:0.19s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice2-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:3.08;animation-delay:0.285s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice3-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:3.56;animation-delay:0.38s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice4-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:3.4;animation-delay:0.475s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice5-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:3.56;animation-delay:0.57s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice6-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:3.72;animation-delay:0.665s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice7-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:3.88;animation-delay:0.76s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice8-__ID__)"/></g>
-          <g class="ob-scene-band" style="--a:4.04;animation-delay:0.855s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice9-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:2.76;animation-delay:0.05s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice1-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:2.92;animation-delay:0.1s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice2-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.08;animation-delay:0.15s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice3-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.56;animation-delay:0.2s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice4-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.4;animation-delay:0.25s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice5-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.56;animation-delay:0.3s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice6-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.72;animation-delay:0.35s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice7-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:3.88;animation-delay:0.4s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice8-__ID__)"/></g>
+          <g class="ob-scene-band" style="--a:4.04;animation-delay:0.45s"><image href="__IMG__" x="6.0" y="27" width="88.0" height="43" preserveAspectRatio="xMidYMid meet" clip-path="url(#slice9-__ID__)"/></g>
       </g>
       <g class="ob-scene-trails">
         <path class="ob-scene-trail" d="M8.5 60.0 L119.0 24.1" stroke="#9db4ff" stroke-width="1.12" stroke-linecap="round" fill="none" style="animation-delay:-0.00s"/>
@@ -69,26 +69,18 @@ window.__ModuleLoader__.load({
         <circle cx="3.6" cy="-0.9" r="0.65" fill="#0b1220"/>
       </g>
       <g class="ob-scene-dots">
-        <circle class="ob-scene-dot" cx="32.5" cy="53.5" r="2.5" fill="#cfe0ff" style="animation-delay:-0.00s"/>
-        <circle class="ob-scene-dot" cx="51.2" cy="64.3" r="1.2" fill="#cfe0ff" style="animation-delay:-0.08s"/>
-        <circle class="ob-scene-dot" cx="7.3" cy="67.7" r="1.2" fill="#cfe0ff" style="animation-delay:-0.11s"/>
-        <circle class="ob-scene-dot" cx="41.4" cy="87.3" r="1.4" fill="#cfe0ff" style="animation-delay:-0.18s"/>
-        <circle class="ob-scene-dot" cx="59.2" cy="93.4" r="2.3" fill="#cfe0ff" style="animation-delay:-0.24s"/>
-        <circle class="ob-scene-dot" cx="89.9" cy="48.3" r="2.9" fill="#cfe0ff" style="animation-delay:-0.29s"/>
-        <circle class="ob-scene-dot" cx="16.7" cy="51.9" r="1.7" fill="#cfe0ff" style="animation-delay:-0.37s"/>
-        <circle class="ob-scene-dot" cx="19.9" cy="75.1" r="2.4" fill="#cfe0ff" style="animation-delay:-0.40s"/>
-        <circle class="ob-scene-dot" cx="52.2" cy="49.1" r="1.2" fill="#cfe0ff" style="animation-delay:-0.45s"/>
-        <circle class="ob-scene-dot" cx="63.9" cy="67.4" r="1.8" fill="#cfe0ff" style="animation-delay:-0.52s"/>
-        <circle class="ob-scene-dot" cx="43.9" cy="61.0" r="2.8" fill="#cfe0ff" style="animation-delay:-0.58s"/>
-        <circle class="ob-scene-dot" cx="25.5" cy="74.7" r="2.2" fill="#cfe0ff" style="animation-delay:-0.65s"/>
-        <circle class="ob-scene-dot" cx="68.2" cy="60.4" r="3.2" fill="#cfe0ff" style="animation-delay:-0.67s"/>
-        <circle class="ob-scene-dot" cx="40.8" cy="83.9" r="1.4" fill="#cfe0ff" style="animation-delay:-0.74s"/>
-        <circle class="ob-scene-dot" cx="7.5" cy="79.4" r="2.7" fill="#cfe0ff" style="animation-delay:-0.80s"/>
-        <circle class="ob-scene-dot" cx="81.0" cy="61.7" r="2.6" fill="#cfe0ff" style="animation-delay:-0.85s"/>
-        <circle class="ob-scene-dot" cx="55.0" cy="68.8" r="2.9" fill="#cfe0ff" style="animation-delay:-0.93s"/>
-        <circle class="ob-scene-dot" cx="45.7" cy="79.2" r="1.2" fill="#cfe0ff" style="animation-delay:-0.97s"/>
-        <circle class="ob-scene-dot" cx="60.9" cy="95.7" r="2.8" fill="#cfe0ff" style="animation-delay:-1.00s"/>
-        <circle class="ob-scene-dot" cx="37.9" cy="79.4" r="1.1" fill="#cfe0ff" style="animation-delay:-1.07s"/>
+        <circle class="ob-scene-dot" cx="6" cy="78" r="2.4" fill="#cfe0ff" style="animation-delay:-0.01s"/>
+        <circle class="ob-scene-dot" cx="18" cy="92" r="1.8" fill="#cfe0ff" style="animation-delay:-0.12s"/>
+        <circle class="ob-scene-dot" cx="10" cy="66" r="1.5" fill="#cfe0ff" style="animation-delay:-0.20s"/>
+        <circle class="ob-scene-dot" cx="30" cy="88" r="2.0" fill="#cfe0ff" style="animation-delay:-0.29s"/>
+        <circle class="ob-scene-dot" cx="42" cy="96" r="1.6" fill="#cfe0ff" style="animation-delay:-0.37s"/>
+        <circle class="ob-scene-dot" cx="22" cy="96" r="2.6" fill="#cfe0ff" style="animation-delay:-0.48s"/>
+        <circle class="ob-scene-dot" cx="4" cy="90" r="1.4" fill="#cfe0ff" style="animation-delay:-0.57s"/>
+        <circle class="ob-scene-dot" cx="36" cy="74" r="1.3" fill="#cfe0ff" style="animation-delay:-0.65s"/>
+        <circle class="ob-scene-dot" cx="52" cy="92" r="1.7" fill="#cfe0ff" style="animation-delay:-0.74s"/>
+        <circle class="ob-scene-dot" cx="14" cy="84" r="1.2" fill="#cfe0ff" style="animation-delay:-0.82s"/>
+        <circle class="ob-scene-dot" cx="28" cy="66" r="1.1" fill="#cfe0ff" style="animation-delay:-0.90s"/>
+        <circle class="ob-scene-dot" cx="46" cy="84" r="1.4" fill="#cfe0ff" style="animation-delay:-1.00s"/>
       </g>
     </svg>`
 
