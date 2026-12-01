@@ -33,12 +33,15 @@ window.__ModuleLoader__.load({
           </g>
         </mask>
       </defs>
-      <g class="ob-scene-orca" mask="url(#orca-__ID__)">
+      <g class="ob-scene-orca">
+        <g mask="url(#orca-__ID__)">
         <rect x="0" y="0" width="100" height="100" fill="#4d6bfe"/>
         <ellipse cx="55" cy="70" rx="35" ry="7.4" fill="#eef3ff" transform="rotate(-5 55 68)"/>
         <ellipse cx="85" cy="47" rx="5.2" ry="2.8" fill="#eef3ff" transform="rotate(-12 84 49)"/>
         <circle cx="88" cy="47" r="1.15" fill="#0b1220"/>
         <path d="M62 39 C70 36 78 36 84 39 C76 38 68 38 62 39 Z" fill="#eef3ff" opacity=".8"/>
+        </g>
+        <path class="ob-scene-fin" d="M38 49 C36 41 34 32 37 27 C38 24 41 23 44 25 C49 30 55 39 57 49 Z" fill="#4d6bfe"/>
       </g>
       <g class="ob-scene-fish">
         <path d="M0 0 C2.6-4.2 10.4-4.4 14.6 0 C10.4 4.4 2.6 4.2 0 0 Z M14.6 0 L20-3.6 L20 3.6 Z" fill="#b9c8f5"/>
@@ -1452,10 +1455,8 @@ window.__ModuleLoader__.load({
       }
       /* the dive: down and to the left, fading out at the end of the run */
       @keyframes ob-dive {
-        0% { transform: translate(14px, -16px) rotate(-18deg) scaleX(-1); opacity: 0; }
-        12% { opacity: 1; }
-        94% { opacity: 1; }
-        100% { transform: translate(-20px, 28px) rotate(-30deg) scaleX(-1); opacity: 0; }
+        0%, 100% { transform: translate(1px, -2px) rotate(-20deg) scaleX(-1); }
+        50% { transform: translate(-2px, 2px) rotate(-24deg) scaleX(-1); }
       }
       /* bubbles climb against the dive: up and to the right */
       @keyframes ob-rise {
